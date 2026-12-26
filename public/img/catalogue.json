@@ -50,7 +50,7 @@
  "pates-seches": {
   "montre": "pâtes sèches",
   "oui": "^(pates|spaghetti|penne|tagliatelle|macaroni|fusilli)\\b",
-  "non": "fraiche|sauce|tartin|amande"
+  "non": "fraiche|sauce|tartin|amande|farcie|fraiche"
  },
  "sauce-tomate": {
   "montre": "sauce tomate en pot",

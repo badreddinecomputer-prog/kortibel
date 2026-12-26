@@ -36,6 +36,7 @@ export function prix({ promo, tag, avant, texte }, gratuit) {
     let m = new RegExp(`van ${E} voor ${E}`).exec(tout); if (m && colle(nb(m[2]), nb(m[1]))) return { prix: nb(m[2]), normal: nb(m[1]) };
     m = new RegExp(`${E}/kg.*?(\\d+,\\d\\d)/kg bij`).exec(tout); if (m && colle(nb(m[2]), nb(m[1]))) return { prix: nb(m[2]), normal: nb(m[1]), kilo: true };
     const total = gratuit[0] + gratuit[1];
+    const st = new RegExp(`^${E}\\s?/\\s?st`).exec(promo); if (st && colle(nb(st[1]), n)) return { prix: r2(nb(st[1]) * total), normal: r2(n * total) };
     m = new RegExp(`\\((vanaf )?${E}(?: p(?:er|\\/) ?st(?:uk)?)?\\)`).exec(promo);
     if (m && (m[1] || /per stuk|p\/st/.test(promo))) { const u = nb(m[2]); return { prix: r2(u * gratuit[0]), normal: r2(u * total), ...(m[1] ? { vanaf: true } : {}) }; }
     for (const re of [`^${E}`, `\\((?:bv\\. \\d+ voor )?${E}\\)`, `(?:^|\\D)${total} (?:stuks |flessen )?voor ${E}`, `Vb\\. ${total} x [^€]*${E}`, `(?:^|\\D)${total}\\s?x [^€]*voor ${E}`]) {
@@ -52,6 +53,7 @@ export function prix({ promo, tag, avant, texte }, gratuit) {
 const HORS = /^(pizza hut|burger king|quick|domino|panos|lunch garden|carglass|midas|qteam|bol|amazon|ixina|dovy|[eè]ggo|kvik|vanden borre kitchen|zelfbouwmarkt|bouwcenter|budget meubelen|seats and sofas)/i;
 const CARTE = [[/lidl plus/i, 'avec Lidl Plus'], [/mijn kaart/i, 'avec la carte Intermarché'], [/brico-kaart/i, 'avec la carte Brico'], [/gammaplus/i, 'avec la carte GammaPlus'], [/action plus/i, 'avec Action Plus'], [/club malin/i, 'avec la carte Club Malin'], [/\bXtra(?:-app|-kaart|\b)/, 'avec Xtra'], [/superplus/i, 'avec SuperPlus'], [/(\d+) (?:hubo[- ]?)?zegels/i, m => `avec ${m[1]} timbres`], [/met (?:je |de )?(?:kruidvat[- ]?)?kaart|clubdeal/i, 'avec la carte du magasin']];
 const RAYON = [
+  ['Fruits et légumes', /kruidenpot/], ['Maison', /geurkaars|geurartikel|bolsius|theelicht/], ['Boissons', /alcoholvrij|0[.,]0 ?%|\b0\.0\b|flu[èe]re|kidibul/],
   ['Surgelés', /diepvries(?!er)|ben & jerry|magnum\b|roomijs|\bijs\b|friet|kroket|\bmora\b|r[öo]sti|pizza(?!deeg)|mini-?snack|loempia|mozzarellasnack|partymix|bibigo|häagen/],
   ['Épicerie', /koffie(?!zet)|\bthee\b|chips|lay's|croky|chocola|praline|koek|crac-a-nut|\bnoten|saus|mayo|remia|knijpflessen(?! wc)|d&l|honing|olijfolie|cup-a-soup|bouillon|aromat|nesquik|confituur|\brijst\b|pasta ?(?:droog|barilla)|casa milo|cornflakes|muesli|snoep|crumbel|mello cakes|speculoos|tyrrells|kruiden(?!pot)/],
   ['Frais', /bladerdeeg|pizzadeeg|margarine|solo culinaire|cordon bleu(?!s? diep)|borrelbakje|tapas|boursin|ap[ée]ricube|heks'?nkaas/],
@@ -77,7 +79,7 @@ export function rayon(titre, type) {
   return RAYON.find(([, r]) => r.test(t))?.[0] || (/trui|t-shirt|rek\b|jas\b|broek|hemd|sokken|pyjama|dekbed|kussen|pan\b|pannen|glazen|kaars|plant|orchidee|handdoek|servies|boxershort|kerstversiering|lamp|tex\b/.test(t) ? 'Maison' : 'Épicerie');
 }
 
-const TAILLE = /(\d+\s?x\s?)?\d+(?:[.,]\d+)?(?:\s?(?:–|-|tot|of|à)\s?\d+(?:[.,]\d+)?)?\s?(?:kg|gram|gr|g|ml|cl|liter|l|cm|m²)\b/i;
+const TAILLE = /(?:\d+\s?x\s?){0,2}\d+(?:[.,]\d+)?(?:\s?(?:–|-|tot|of|à)\s?\d+(?:[.,]\d+)?)?\s?(?:kg|gram|gr|g|ml|cl|liter|l|cm|m²)\b/i;
 /** Nom court en néerlandais : sans parenthèses, formats ni « alle soorten ». C'est lui qu'on traduit. */
 export function nomCourt(t) {
   return t.replace(/\([^)]*\)/g, ' ').replace(/,?\s*alle (?:soorten|varianten).*$/i, '').replace(/^(?:Op )?alle /i, '').replace(/^Producten /, '')
@@ -101,9 +103,9 @@ export function lire(f) {
   const mecanique = gr ? `${gr[0]}+${gr[1]} gratuit${gr[1] > 1 ? 's' : ''}` : `-${Math.round((1 - x.prix / x.normal) * 100)} %`;
   if (!vraie(mecanique, x.prix, x.normal)) return { rejet: 'remise trop petite' };
   const ex = /\b(vb|bv|bijv)\.|prijsvoorbeeld/i.test(tout) ? 'Ex. : ' : '', brut = f.titre + ' ' + f.texte, utile = f.titre.replace(/\((?:uitgezonderd|m\.u\.v\.|behalve)[^)]*\)/gi, '');
-  const ta = (/\d+ x \d+ x \d+(?:,\d+)? ?(?:L|cl|ml)\b/i.exec(utile) || TAILLE.exec(utile))?.[0]?.replace(/\bgram\b|\bgr\b/i, 'g').replace(/\bliter\b/i, 'L').replace(/(\d)\s?l\b/, '$1 L').replace(/\s?(?:tot|of|–|-)\s?(?=\d)/, ' à ').replace(/(\d)(?=(?:kg|g|ml|cl|cm)\b)/i, '$1 ');
+  const ta = (/\d+ x \d+ x \d+(?:,\d+)? ?(?:L|cl|ml)\b/i.exec(utile) || TAILLE.exec(utile))?.[0]?.replace(/\bgram\b|\bgr\b/i, 'g').replace(/\bliter\b/i, 'L').replace(/(\d)\s?l\b/i, '$1 L').replace(/\s?(?:tot|of|–|-)\s?(?=\d)/, ' à ').replace(/(\d)(?=(?:kg|g|ml|cl|cm)\b)/i, '$1 ');
   const nbp = gr ? gr[0] + gr[1] : 0, st = /(\d+)[- ]?(?:stuks|delig)/i.exec(utile)?.[1];
-  const lot = !ta ? (nbp || st) ? `${nbp || st} pièces` : '1 pièce' : !nbp || / x /.test(ta) ? ta : / à /.test(ta) ? `${nbp} pièces de ${ta}` : `${nbp} x ${ta}`;
+  const lot = !ta ? (nbp || st) ? `${nbp || st} pièces` : '1 pièce' : !nbp ? ta : /cm$/.test(ta) ? `${nbp} pièces, ${ta}` : new RegExp(`^${nbp} x `).test(ta) ? ta : / à /.test(ta) ? `${nbp} pièces de ${ta}` : `${nbp} x ${ta}`;
   const detail = x.kilo ? 'Le kilo' : `${ex}${lot}${/enkel in de hypermarkten/i.test(brut) ? ', en hypermarché' : /alleen in de winkel/i.test(brut) ? ', en magasin seulement' : /online only|enkel online|alleen online/i.test(brut) ? ', en ligne seulement' : ''}${x.vanaf ? ', dès ce prix' : ''}`;
   const u = /(\d+,\d\d)\s?\/\s?(kg|l)\b/i.exec(f.texte), c = CARTE.map(([r, v]) => { const m = r.exec(tout); return m && (typeof v === 'string' ? v : v(m)); }).find(Boolean) || (f.magasin === 'Albert Heijn' ? 'avec la carte Bonus' : undefined);
   return { promo: { magasin: f.magasin, nl: nomCourt(f.titre) || f.titre, rayon: rayon(f.titre, f.type), mecanique, prix: x.prix, normal: x.normal, detail, ...(u && !x.kilo ? { unite: `${u[1]} €/${u[2].toLowerCase() === 'l' ? 'L' : 'kg'}` } : {}), ...d, ...(c ? { carte: c } : {}), ...(/adviesprijs/i.test(tout) ? { conseille: true } : {}) } };
