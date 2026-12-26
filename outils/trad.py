@@ -1,6 +1,5 @@
-import sys
-from transformers import MarianMTModel, MarianTokenizer
-n='Helsinki-NLP/opus-mt-nl-fr';t=MarianTokenizer.from_pretrained(n);m=MarianMTModel.from_pretrained(n)
-L=open('noms.txt',encoding='utf8').read().split('\n')
-for i in range(0,len(L),32):
-    for a,b in zip(L[i:i+32],t.batch_decode(m.generate(**t(L[i:i+32],return_tensors='pt',padding=True),max_new_tokens=60),skip_special_tokens=True)): print('T|'+a+'|'+b)
+import argostranslate.package as P, argostranslate.translate as T
+P.update_package_index()
+for a,b in (('nl','en'),('en','fr')):
+    p=next(x for x in P.get_available_packages() if x.from_code==a and x.to_code==b); P.install_from_path(p.download())
+for n in open('noms.txt',encoding='utf8').read().split('\n'): print('T|'+n+'|'+T.translate(n,'nl','fr'))
