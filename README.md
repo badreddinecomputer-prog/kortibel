@@ -89,6 +89,7 @@ Pour les supermarchés, demande par écrit le droit d'utiliser les images de leu
 - `public/recettes.json` : 32 plats simples. Chaque jour, le site choisit ceux dont les ingrédients sont en promo.
 - `collecte/memoire-prix.js` et `collecte/historique.json` : la mémoire des prix, remplie chaque matin par le robot.
 - `collecte/pages.js` : fabrique, à chaque mise en ligne, une page par magasin, par rayon et par type de promo (français et néerlandais), plus `sitemap.xml` et `robots.txt`. Ces pages ne sont pas gardées dans le dépôt.
+- `collecte/a-verifier.js` : petit rapport lu par Claude chaque matin (noms à traduire, descriptions ou photos qui manquent).
 - Nouveau nom de domaine : change l'adresse dans `public/index.html` (`canonical`, `og:image`, `partage.jpg`), tout le reste suit. Déclare ensuite `sitemap.xml` dans Google Search Console.
 - `public/fiches.json` contient une description et une astuce par **type** de produit (croquettes pour chien, frites, télé, etc.), et un texte de secours par rayon.
 - Le site reconnaît le type avec le nom du produit : une nouvelle promo a donc sa fiche toute seule.

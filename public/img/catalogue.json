@@ -283,7 +283,7 @@
  },
  "papier-toilette": {
   "montre": "rouleau de papier toilette",
-  "oui": "^papier (toilette|wc|hygienique)"
+  "oui": "^(papier toilette|essuie-tout ou papier toilette)"
  },
  "housse-couette": {
   "montre": "lit avec linge blanc",
@@ -594,5 +594,37 @@
   "montre": "biscuits secs",
   "oui": "^biscuits?\\b",
   "non": "chien|chat|sale|apero|chocolat"
+ },
+ "jus-frais": {
+  "montre": "verre de jus d’orange",
+  "oui": "^jus\\b",
+  "non": "tomate|citron|legume|pomme|raisin|ananas"
+ },
+ "matelas": {
+  "montre": "surface d’un matelas",
+  "oui": "^matelas",
+  "non": "gonflable|bebe"
+ },
+ "beurre": {
+  "montre": "bloc de beurre",
+  "oui": "^beurre",
+  "non": "cacahuete|cacao|corps"
+ },
+ "truffes-chocolat": {
+  "montre": "bouchées au chocolat",
+  "oui": "^(bouchees|truffes).*chocolat"
+ },
+ "soupe": {
+  "montre": "bol de soupe",
+  "oui": "^soupes?\\b"
+ },
+ "calamars": {
+  "montre": "calamars et fruits de mer panés",
+  "oui": "calamars"
+ },
+ "ravioli": {
+  "montre": "raviolis frais",
+  "oui": "^pates farcies|^raviolis?",
+  "non": "boite"
  }
 }

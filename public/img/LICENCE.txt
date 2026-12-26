@@ -136,3 +136,11 @@ herbes.webp : Markus Spiske (photo-1533792344354-ed5e8fc12494)
 tapas.webp : Lucas T Photography (photo-1761110429384-0678d7015545)
 boules-noel.webp : Eric Prouzet (photo-1767741856959-1e1630c0b9a4)
 saucisses.webp : Jonathan Taylor (photo-1598401863352-3de5501f4890)
+papier-toilette.webp : Unsplash, photo-1583496597549-0fd8b25e34e2
+jus-frais.webp : Unsplash, photo-1600271886742-f049cd451bba
+matelas.webp : Unsplash, photo-1759176170553-7c078c66c514
+beurre.webp : Unsplash, photo-1589985270826-4b7bb135bc9d
+truffes-chocolat.webp : Unsplash, photo-1549007994-cb92caebd54b
+soupe.webp : Unsplash, photo-1652088079703-38f4a8d6b981
+calamars.webp : Unsplash, photo-1763467940825-d067fb3baf22
+ravioli.webp : Unsplash, photo-1665761543682-6305ccc5398b
