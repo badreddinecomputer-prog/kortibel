@@ -23,6 +23,10 @@ test('pages : adresse, langue, texte sûr, plan du site', () => {
   assert.match(F['fr/promos-lidl.html'], /noindex/); assert.ok(!F['sitemap.xml'].includes('lidl')); assert.match(F['sitemap.xml'], /promos-colruyt/);
   for (const [n, x] of Object.entries(F)) assert.ok(!/undefined|NaN|\[object/.test(x), n);
 });
+test('pages : prix au kilo, format et carte sont toujours écrits', () => {
+  const F = pages([p({ detail: 'Le kilo', carte: 'avec la carte Bonus' })], 'https://x.be/', '2027-02-02'), G = pages([p({ detail: '1 pièce, en magasin seulement' })], 'https://x.be/', '2027-02-02');
+  assert.match(F['fr/index.html'], /Le kilo/); assert.match(F['fr/index.html'], /Avec la carte Bonus/); assert.match(F['nl/index.html'], /per kilo/); assert.match(F['nl/index.html'], /Met kaart Bonus/); assert.match(G['nl/index.html'], /1 stuk, alleen in de winkel/);
+});
 test('pages : une promo finie n’y est plus', () => { assert.ok(!pages([p()], 'https://x.be/', '2027-02-08')['fr/index.html'].includes('Chips')); });
 test('recettes : étapes, ingrédients et recherches valables', () => {
   const R = lire('public/recettes.json'); assert.ok(R.length >= 30); assert.equal(new Set(R.map(r => r.n)).size, R.length);
