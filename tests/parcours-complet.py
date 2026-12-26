@@ -146,10 +146,36 @@ with sync_playwright() as p:
     g.click('#mags-t');g.click("[data-g='Aldi']");g.click("[data-g='Lidl']");g.wait_for_timeout(100);v('mes magasins : tout le site suit',sorted(ids(g))==sorted(x['id'] for x in B26 if x['magasin'] in('Aldi','Lidl')))
     jour('2026-12-26');v('mes magasins : gardés après rechargement',len(ids(g))==sum(x['magasin'] in('Aldi','Lidl') for x in B26));g.evaluate("location.hash='liste'");g.wait_for_timeout(100);v('la liste garde les autres magasins',g.locator('[data-coche]').count()==n-1)
     g.evaluate("location.hash='promos'");g.wait_for_timeout(100);g.click('#mags-t');g.click("[data-g='']")
+    # --- ma semaine
+    g.evaluate("localStorage.clear()");jour('2026-12-26');g.evaluate("location.hash='semaine'");g.wait_for_timeout(200);v('semaine sans essai : un repas et le gain, le reste fermé',g.locator('#sem .jrs>li').count()==1 and g.locator('#sem .appel').count()==1 and g.locator('#sem [data-semliste]').count()==0)
+    g.evaluate("location.hash='tarif'");g.wait_for_timeout(120);g.click("[data-essai='1']");g.wait_for_timeout(200);g.evaluate("location.hash='semaine'");g.wait_for_timeout(200);g.click('#regl summary')
+    COCHON=re.compile('jambon|lardon|porc|saucisse|cordon|mini-pizza|soirée pizza|piccola|farcie',re.I);CHAIR=re.compile('viande|poulet|saumon|crevette|scampi|steak|haché|jambon|lardon|porc|saucisse|cordon|bolognaise|poisson',re.I)
+    def nb(x): return float(re.sub(r'[^0-9,]','',x).replace(',','.'))
+    def plan(): return g.evaluate("({repas:[...document.querySelectorAll('#sem .jrs>li')].map(l=>l.innerText),lignes:[...document.querySelectorAll('#sem .etapes .li')].map(l=>l.innerText),prix:[...document.querySelectorAll('#sem .etapes .li b')].map(l=>l.innerText),mags:[...document.querySelectorAll('#sem .etapes h2')].map(l=>l.innerText),tot:[...document.querySelectorAll('#sem .chiffres b')].map(l=>l.innerText),vide:!!document.querySelector('#sem .vide')})")
+    kos=[]
+    for pers in '1246':
+        g.click(f"[data-sem='p'][data-v='{pers}']")
+        for m in '123':
+            g.click(f"[data-sem='m'][data-v='{m}']");x=plan()
+            if x['vide'] or len(x['mags'])>int(m) or not 1<=len(x['repas'])<=5: kos.append((pers,m,x['mags'],len(x['repas'])))
+            if abs(sum(map(nb,x['prix']))-nb(x['tot'][0]))>.02: kos.append(('total',pers,m,x['tot']))
+    v('semaine : total juste, nombre de magasins respecté',not kos,kos)
+    t1=nb(plan()['tot'][0]);g.click("[data-sem='p'][data-v='1']");v('semaine : une personne paie moins que six',nb(plan()['tot'][0])<t1)
+    g.click("[data-sem='g'][data-v='porc']");x=plan();v('semaine sans porc',not any(COCHON.search(y) for y in x['repas']+x['lignes']),x)
+    g.click("[data-sem='g'][data-v='viande']");x=plan();v('semaine sans viande ni poisson',not any(CHAIR.search(y.replace('pâtes','')) for y in x['repas']+x['lignes']),[y for y in x['repas']+x['lignes'] if CHAIR.search(y)])
+    g.evaluate("location.hash='promos'");g.wait_for_timeout(150);v('goûts : tout le site suit',not any(M[i]['rayon']=='Viande et poisson' for i in ids(g)));g.evaluate("location.hash='semaine'");g.wait_for_timeout(100)
+    for k in('porc','viande'): g.click(f"[data-sem='g'][data-v='{k}']")
+    g.click("[data-sem='p'][data-v='2']");g.fill('#s-b','25');g.wait_for_timeout(700);x=plan();v('semaine : budget respecté',nb(x['tot'][0])<=25 and 'Il te reste' in g.inner_text('#sem'),x['tot']);g.fill('#s-b','');g.wait_for_timeout(700)
+    n1=g.inner_text('#sem .jrs h3 >> nth=0');g.click('#sem .chg >> nth=0');v('semaine : changer un repas',n1 not in [h for h in g.locator('#sem .jrs h3').all_inner_texts()])
+    g.click("[data-sem='p'][data-v='6']");x=plan();g.click('[data-semliste]');g.wait_for_timeout(200);v('semaine : même total dans ma liste',abs(nb(g.inner_text('#courses .chiffres b >> nth=0'))-nb(x['tot'][0]))<.02 and g.locator('[data-coche]').count()==len(x['lignes']))
+    g.evaluate("window.open=(u)=>{window.vu=u};navigator.share=undefined;location.hash='semaine'");g.wait_for_timeout(200);g.click('[data-sempart]');v('semaine : partage',all(m in g.evaluate("decodeURIComponent(window.vu||'')") for m in x['mags']))
+    for d,h in(('2026-12-26','19:00:00'),('2026-12-27','10:00:00'),('2026-12-31','18:30:00')):
+        jour(d,h);g.evaluate("location.hash='semaine'");g.wait_for_timeout(150);j=g.inner_text('#sem .jour');v(f'semaine : jour de courses ouvrable, vu le {d}','dimanche' not in j and '1 janvier' not in j and '1er janvier' not in j,j)
+    g.evaluate("location.hash='promos'");g.wait_for_timeout(100)
     # --- largeurs, modes
     for w in(320,390,768,1360):
         g.set_viewport_size({"width":w,"height":850});de=[]
-        for h in('promos','panier','alertes','liste','tarif','acces'):
+        for h in('promos','semaine','panier','alertes','liste','tarif','acces'):
             g.evaluate(f"location.hash='{h}'");g.wait_for_timeout(100);o=g.evaluate("document.documentElement.scrollWidth-innerWidth");o>0 and de.append((h,o))
         v(f'largeur {w} : rien ne dépasse',not de,de)
     v('aucune erreur technique',not [e for e in er if 'promos.json' not in e],er)
