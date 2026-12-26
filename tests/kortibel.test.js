@@ -52,6 +52,7 @@ test('chaque promo a une description de son type, courte et sans prix', () => {
   const F = JSON.parse(readFileSync(new URL('../public/fiches.json', import.meta.url)));
   for (const r of regles.RAYONS) assert.ok(F.rayons[r]?.every(x => x.length > 5), r);
   for (const t of F.types) { new RegExp(t.oui); assert.ok(t.texte.length > 10 && t.texte.length < 170 && t.astuce.length < 210 && !/€/.test(t.texte + t.astuce), t.oui); }
+  for (const [n, x] of [['Tablettes lave-vaisselle Sun', 'lave-vaisselle'], ['Table haute pliante', 'Table'], ['Eau minérale Spa', 'Eau']]) assert.ok(F.types.find(t => new RegExp(t.oui).test(regles.norm(n)) && !(t.non && new RegExp(t.non).test(regles.norm(n)))).texte.includes(x), n);
   for (const p of JSON.parse(readFileSync(new URL('../public/promos.json', import.meta.url)))) assert.ok(p.desc || F.types.some(t => new RegExp(t.oui).test(regles.norm(p.produit)) && !(t.non && new RegExp(t.non).test(regles.norm(p.produit)))), p.produit);
 });
 test('robots.txt est respecté', async () => {
