@@ -1,4 +1,47 @@
 {
+ "vin-bouteilles": {
+  "montre": "bouteilles de vin couchées",
+  "oui": "^vins?\\b",
+  "non": "rouge|mousseux|petillant"
+ },
+ "fromage-rape": {
+  "montre": "fromage râpé",
+  "oui": "^(emmental|fromage|mozzarella|gruyere).*\\brapee?\\b"
+ },
+ "litchis": {
+  "montre": "litchis",
+  "oui": "^litchis?"
+ },
+ "bretzels": {
+  "montre": "bretzels salés",
+  "oui": "^bretzels?"
+ },
+ "bougie": {
+  "montre": "bougie allumée",
+  "oui": "^bougies?",
+  "non": "anniversaire"
+ },
+ "the-glace": {
+  "montre": "thé glacé avec glaçons",
+  "oui": "^the glace|^ice tea"
+ },
+ "herbes": {
+  "montre": "basilic et herbes en pot",
+  "oui": "^herbes|^basilic"
+ },
+ "tapas": {
+  "montre": "bouchées apéritives sur une planche",
+  "oui": "^tapas|^snacks aperitifs a rechauffer|^petits plats pour l.?apero|^bouchees aperitives"
+ },
+ "boules-noel": {
+  "montre": "boules de Noël",
+  "oui": "^boules (et decorations )?de noel|^boules et|^decorations de noel"
+ },
+ "saucisses": {
+  "montre": "saucisses grillées",
+  "oui": "^saucisses?",
+  "non": "chien|chat|vegeta"
+ },
  "coca": {
   "montre": "bouteilles de Coca-Cola",
   "oui": "coca-cola|\\bcoca\\b"
@@ -91,7 +134,7 @@
  },
  "crevettes": {
   "montre": "crevette décortiquée",
-  "oui": "^(scampi|crevette|gambas)s?",
+  "oui": "^(scampi|crevette|gambas)s?|^crevettes grises",
   "non": "croquette|grise|panee|gambas"
  },
  "saint-jacques": {
@@ -264,7 +307,7 @@
  },
  "caisse-outils": {
   "montre": "caisse à outils remplie",
-  "oui": "^(set|coffret|caisse|boite|malette|mallette) (de |a )?(\\d+ )?outils"
+  "oui": "^(set|coffret|caisse|boite|malette|mallette) (de |a )?(\\d+ )?outils|^set d'outils"
  },
  "detecteur-fumee": {
   "montre": "détecteur rond au plafond",
@@ -458,7 +501,7 @@
  },
  "plateau-viande": {
   "montre": "plateau de viandes crues et saucisses",
-  "oui": "^(plateau|assortiment|gourmet)\\b.*(viande|gourmet|familial)",
+  "oui": "^(plateau|assortiment|gourmet)\\b.*(viande|gourmet|familial)|^mini-viandes|^gourmet a composer",
   "non": "volaille|poulet|poisson|fromage"
  },
  "panee": {
