@@ -11,6 +11,3 @@ jobs:
         with: { node-version: 22 }
       - run: LIENS=1 node outils/sonde.mjs $(cat outils/adresses.txt)
       - run: node outils/structure.mjs
-      - run: |
-          npm i --no-save --silent @huggingface/transformers
-          node outils/trad.mjs
