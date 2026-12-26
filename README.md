@@ -15,7 +15,7 @@ Le fichier `.github/workflows/matin.yml` travaille tout seul sur GitHub, sans IA
 
 Pour le lancer à la main : onglet Actions, « Mise à jour du matin », « Run workflow ».
 
-**Avant de vendre des abonnements** : la source est ThepromoMine (info@thepromomine.be). Son site autorise les robots, mais demande un accord écrit pour un usage commercial, ou passe aux flux officiels des magasins (Awin).
+**Avant de vendre des abonnements** : la source est ThepromoMine (info@thepromomine.be). Son site laisse passer les robots, mais il n'a pas donné d'accord pour un usage payant. Écris-lui pour l'obtenir, ou passe aux flux officiels des magasins (Awin).
 
 ## Essayer sur ton ordinateur
 
