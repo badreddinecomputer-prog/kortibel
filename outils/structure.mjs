@@ -1,8 +1,5 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { clair } from '../collecte/mine.js';
-for (const f of readdirSync('pages')) {
-  const h = readFileSync('pages/' + f, 'utf8'), b = h.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '');
-  const t = clair(b.replace(/<[^>]+>/g, ' ')); console.log('X', f, h.length, 'texte', t.length, 'gratuit', (t.match(/\d\s*\+\s*\d/g) || []).length, 'moins50', (t.match(/-\s*50\s*%/g) || []).length);
-  if (/foldero/.test(f)) { const l = [...new Set([...h.matchAll(/href="(\/fr\/[^"]*)"/g)].map(m => m[1]))]; console.log('X liens', l.length, l.slice(0, 60).join(' ')); }
-  const i = t.search(/\d\s*\+\s*\d\s*grat/i); console.log('X texte:', t.slice(Math.max(0, i - 700), i + 900));
-}
+import { readFileSync } from 'node:fs';
+import { fiches, lire } from '../collecte/mine.js';
+const l = fiches(readFileSync('pages/thepromomine.be_.html', 'utf8')), R = {};
+for (const f of l) { const r = lire(f); if (r.rejet) { R[r.rejet] = (R[r.rejet] || 0) + 1; if (/gratuit sans|dates/.test(r.rejet)) console.log('Z|' + r.rejet + '|' + Object.values(f).join('|')); } else { const p = r.promo; console.log('P|' + [p.magasin, p.nl, p.rayon, p.mecanique, p.prix, p.normal, p.detail, p.unite, p.debut, p.fin, p.carte, f.titre].join('|')); } }
+console.log('R|' + JSON.stringify(R));
