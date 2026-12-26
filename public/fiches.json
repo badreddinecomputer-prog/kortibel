@@ -1,0 +1,744 @@
+{
+"types": [
+{
+"oui": "^croquettes.*\\b(chien|chiot)",
+"texte": "Nourriture sèche complète pour chien. Le sac se garde longtemps une fois bien refermé.",
+"astuce": "Vérifie la taille et l’âge du chien sur le sac. Change de marque petit à petit, sur une semaine, et laisse toujours de l’eau fraîche."
+},
+{
+"oui": "^croquettes.*\\b(chat|chaton)",
+"texte": "Nourriture sèche complète pour chat, facile à doser et à garder.",
+"astuce": "Regarde si elles sont pour chaton, adulte ou chat stérilisé. Laisse toujours de l’eau fraîche à côté."
+},
+{
+"oui": "^friandises dentaires.*chien|dentastix",
+"texte": "Bâtonnets à mâcher pour chien, faits pour frotter les dents pendant qu’il mâche.",
+"astuce": "Choisis la taille selon le poids du chien et respecte la quantité par jour écrite sur le paquet."
+},
+{
+"oui": "^(friandise|batonnet|snack|os|biscuit)s?\\b.*(chien|macher|voskes)",
+"texte": "Friandises pour chien, pour récompenser ou occuper.",
+"astuce": "Ce n’est pas un repas : donnes-en peu, et reste près de lui quand il mâche."
+},
+{
+"oui": "^(friandise|snack)s?\\b.*chat",
+"texte": "Petites friandises pour chat, à donner en récompense.",
+"astuce": "Quelques-unes par jour suffisent, en plus du repas."
+},
+{
+"oui": "^(patee|nourriture|boites).*\\b(chien|chiot)",
+"texte": "Nourriture humide pour chien, plus tendre et plus riche en eau que les croquettes.",
+"astuce": "Une fois ouverte, garde la boîte au frigo et utilise-la vite. Vérifie l’âge conseillé : chiot, adulte ou senior."
+},
+{
+"oui": "^(patee|nourriture|boites|sachets).*\\b(chat|chaton)",
+"texte": "Nourriture humide pour chat, en sachets ou en petites boîtes, prête à servir.",
+"astuce": "Sors-la du frigo un peu avant le repas : les chats la préfèrent à température ambiante. Compare le prix au kilo."
+},
+{
+"oui": "^litiere",
+"texte": "Litière pour le bac du chat. Elle absorbe l’humidité et limite les odeurs.",
+"astuce": "Retire les saletés chaque jour et change tout le bac régulièrement. Compare le prix au litre."
+},
+{
+"oui": "(lapin|cobaye|rongeur)",
+"texte": "Nourriture pour petit animal, comme le lapin ou le cobaye.",
+"astuce": "Le foin doit rester la base du repas, à volonté, avec de l’eau fraîche."
+},
+{
+"oui": "(oiseau|boules? de graisse)",
+"texte": "Boules de graisse et de graines pour nourrir les oiseaux du jardin en hiver.",
+"astuce": "Accroche-les en hauteur, loin des chats, et enlève les filets en plastique : les oiseaux peuvent s’y coincer."
+},
+{
+"oui": "(coussin|tapis|panier).*(animaux|chien|chat)",
+"texte": "Couchage doux pour chien ou chat, à poser dans un coin calme.",
+"astuce": "Mesure ton animal couché avant de choisir la taille. Regarde s’il passe en machine."
+},
+{
+"oui": "^cordon bleu",
+"texte": "Viande panée, garnie de jambon et de fromage. Elle cuit à la poêle ou au four.",
+"astuce": "Cuis-la à feu moyen pour que le cœur soit bien chaud sans brûler la panure. Bon avec des frites ou une salade."
+},
+{
+"oui": "^(viande )?hachee?\\b|^hache de",
+"texte": "Viande hachée pour boulettes, burgers, sauce bolognaise ou pain de viande.",
+"astuce": "Cuis-la bien à cœur et utilise-la vite, ou congèle-la le jour de l’achat en portions plates."
+},
+{
+"oui": "^(steak|entrecote|chateaubriand)",
+"texte": "Pièce de bœuf tendre, à cuire à la poêle ou au gril.",
+"astuce": "Sors-la du frigo 30 minutes avant, saisis-la à feu vif, puis laisse-la reposer quelques minutes."
+},
+{
+"oui": "plateau de volaille|assortiment gourmet de poulet",
+"texte": "Assortiment de volaille à cuire à table, pour la pierrade, la fondue ou le gourmet.",
+"astuce": "Compte environ 200 à 250 g de viande par personne. Cuis toujours la volaille à cœur."
+},
+{
+"oui": "^(plateau|gourmet|fondue|mini-viandes).*",
+"non": "appareil|fromage",
+"texte": "Assortiment de viandes à cuire soi-même à table, pour une fondue, un gourmet ou une pierrade.",
+"astuce": "Compte environ 200 à 250 g par personne. Prends des pinces séparées pour la viande crue et la viande cuite."
+},
+{
+"oui": "^seaux? de poulet",
+"texte": "Morceaux de poulet en grand format, à partager.",
+"astuce": "Lis sur l’emballage s’il faut les cuire ou seulement les réchauffer."
+},
+{
+"oui": "^(filets? de |blancs? de |escalopes? de )?(poulet|dinde)",
+"texte": "Viande blanche maigre, facile à cuisiner à la poêle, au four ou au wok.",
+"astuce": "Cuis-la à cœur, sans partie rose. Grande barquette ? Congèle le reste en portions."
+},
+{
+"oui": "^pain de viande",
+"texte": "Pain de viande hachée assaisonnée, à cuire au four.",
+"astuce": "Bon chaud avec de la purée, et froid le lendemain en tranches dans une tartine."
+},
+{
+"oui": "^roti orloff",
+"texte": "Rôti garni de fromage et de lard entre les tranches, à cuire au four.",
+"astuce": "Laisse-le reposer 10 minutes avant de couper : il reste plus juteux."
+},
+{
+"oui": "^lard|^lardons|^bacon",
+"texte": "Lard de porc, pour les pâtes, les œufs, une quiche ou une soupe.",
+"astuce": "Il est déjà salé : goûte avant d’ajouter du sel. Il se congèle bien."
+},
+{
+"oui": "^filet mignon de porc|^filet pur",
+"texte": "Pièce de porc maigre et très tendre, à rôtir ou à couper en médaillons.",
+"astuce": "Saisis-la d’abord à la poêle, puis finis au four. Sauce moutarde ou champignons, c’est un classique."
+},
+{
+"oui": "^cote de porc|^cotelette",
+"texte": "Côte de porc à cuire à la poêle, ici avec une panure.",
+"astuce": "Feu moyen et un peu de matière grasse pour une panure dorée et croustillante."
+},
+{
+"oui": "^(zakouski|canape)",
+"texte": "Petites bouchées froides prêtes à servir pour l’apéro.",
+"astuce": "Sors-les du frigo au dernier moment. Compte 5 à 6 bouchées par personne."
+},
+{
+"oui": "saumon.*fume",
+"non": "zakouski",
+"texte": "Tranches de saumon fumé, prêtes à manger.",
+"astuce": "Sors-le du frigo 10 minutes avant. Un peu de citron, du pain grillé, et c’est prêt."
+},
+{
+"oui": "saumon",
+"texte": "Saumon frais à cuire au four, à la poêle ou à la vapeur.",
+"astuce": "12 à 15 minutes au four suffisent souvent pour un filet. À manger ou à congeler rapidement."
+},
+{
+"oui": "^crevettes grises",
+"texte": "Petites crevettes grises, typiques de la mer du Nord.",
+"astuce": "Parfaites dans une tomate-crevettes, sur du pain ou dans des croquettes maison."
+},
+{
+"oui": "^crevettes panees",
+"texte": "Crevettes enrobées de panure, à cuire au four, à la friteuse ou à l’airfryer.",
+"astuce": "Sers-les avec une sauce à l’ail ou aigre-douce, à l’apéro."
+},
+{
+"oui": "^gambas|^crevettes cuites",
+"texte": "Grosses crevettes déjà cuites, à manger froides ou à réchauffer très vite.",
+"astuce": "Une minute à la poêle avec ail et persil suffit : plus longtemps, elles durcissent."
+},
+{
+"oui": "^(scampi|crevette)",
+"non": "croquette",
+"texte": "Grosses crevettes décortiquées, à poêler en quelques minutes.",
+"astuce": "Elles sont prêtes dès qu’elles deviennent roses. À l’ail, au curry ou avec des pâtes."
+},
+{
+"oui": "saint-jacques",
+"texte": "Noix de Saint-Jacques, un fruit de mer fin et un peu sucré.",
+"astuce": "Sèche-les bien puis poêle-les 1 à 2 minutes par face, à feu vif."
+},
+{
+"oui": "^huitres",
+"texte": "Huîtres fraîches, vendues fermées.",
+"astuce": "Garde-les bien à plat au frigo. Une huître ouverte qui ne se referme pas quand on la touche ne se mange pas."
+},
+{
+"oui": "^carotte",
+"texte": "Carottes à manger crues, râpées, en soupe ou au beurre.",
+"astuce": "Garde-les au frigo, dans le bac à légumes : elles tiennent plus d’une semaine."
+},
+{
+"oui": "^orange",
+"texte": "Oranges à presser ou à manger.",
+"astuce": "Fais-les rouler sous la main avant de les presser : elles donnent plus de jus."
+},
+{
+"oui": "^fruits? de la passion",
+"texte": "Petit fruit très parfumé, à couper en deux et à manger à la cuillère.",
+"astuce": "La peau un peu ridée veut dire qu’il est mûr et bien sucré."
+},
+{
+"oui": "^avocat",
+"texte": "Avocats pour salades, tartines ou guacamole.",
+"astuce": "Pas encore mûrs ? Mets-les à côté d’une banane. Un peu de citron évite qu’ils noircissent."
+},
+{
+"oui": "^pommes? de terre|^grenaille",
+"texte": "Pommes de terre à cuire à l’eau, au four ou à la poêle.",
+"astuce": "Garde-les au sec et dans le noir, pas au frigo. Enlève les germes et les parties vertes."
+},
+{
+"oui": "^salade",
+"texte": "Salade déjà lavée et prête à servir.",
+"astuce": "Garde-la au frigo et mange-la vite après ouverture. Mets la sauce au dernier moment."
+},
+{
+"oui": "^broccolini|^brocoli",
+"texte": "Brocoli à longues tiges fines, plus doux que le brocoli classique.",
+"astuce": "Quelques minutes à la vapeur ou à la poêle avec de l’ail. Toute la tige se mange."
+},
+{
+"oui": "^mangue",
+"texte": "Mangue sucrée, à manger nature, en salade ou en smoothie.",
+"astuce": "Elle est mûre quand elle cède un peu sous le doigt. Trop ferme ? Laisse-la quelques jours à température ambiante."
+},
+{
+"oui": "^myrtille",
+"texte": "Petites baies à manger nature, dans un yaourt ou un gâteau.",
+"astuce": "Lave-les juste avant de les manger. Elles se congèlent très bien."
+},
+{
+"oui": "^kaki",
+"texte": "Fruit orange, doux et sucré. Le persimon se mange ferme, comme une pomme.",
+"astuce": "Pas besoin de cuillère : coupe-le en quartiers."
+},
+{
+"oui": "pom.pin|duchesse",
+"texte": "Pommes de terre en formes amusantes ou en gaufrettes, déjà préparées et surgelées.",
+"astuce": "Au four ou à l’airfryer, étale-les en une seule couche pour qu’elles soient croustillantes."
+},
+{
+"oui": "^frites? de patates? douces?",
+"texte": "Frites de patate douce, plus sucrées que les frites classiques.",
+"astuce": "Ne les entasse pas, sinon elles ramollissent. Sel et paprika à la sortie."
+},
+{
+"oui": "^frites?\\b",
+"texte": "Frites à cuire à la friteuse, au four ou à l’airfryer.",
+"astuce": "À la belge : deux cuissons à la friteuse, d’abord douce, puis bien chaude."
+},
+{
+"oui": "^croquettes aux crevettes",
+"texte": "Croquettes panées fourrées aux crevettes grises, un classique belge.",
+"astuce": "Cuis-les quand elles sont bien froides, pour éviter qu’elles s’ouvrent. Citron et persil frit à côté."
+},
+{
+"oui": "^croquettes",
+"texte": "Croquettes de pommes de terre panées, à cuire au four, à l’airfryer ou à la friteuse.",
+"astuce": "Laisse de l’espace entre elles : elles dorent mieux."
+},
+{
+"oui": "mini-snacks|partymix|bitterbal",
+"texte": "Mélange de petits snacks salés et chauds pour l’apéro.",
+"astuce": "À l’airfryer, secoue le panier à mi-cuisson. Mayonnaise, andalouse ou moutarde à côté."
+},
+{
+"oui": "loempia|\\bnem",
+"texte": "Petits rouleaux croustillants fourrés, d’inspiration asiatique.",
+"astuce": "Au four ou à l’airfryer, puis sauce aigre-douce."
+},
+{
+"oui": "mozzarella",
+"texte": "Bâtonnets ou bouchées de mozzarella panée, coulants à l’intérieur.",
+"astuce": "Sers-les dès la sortie du four, avec une sauce tomate."
+},
+{
+"oui": "^pizza",
+"texte": "Pizza prête à cuire au four.",
+"astuce": "Préchauffe bien le four et pose-la sur la grille, pas sur une plaque froide."
+},
+{
+"oui": "^glace",
+"texte": "Crème glacée en pot, à partager… ou pas.",
+"astuce": "Sors-la 10 minutes avant : elle se sert mieux et a plus de goût."
+},
+{
+"oui": "raclette",
+"non": "appareil|gril",
+"texte": "Fromage qui fond bien, fait pour l’appareil à raclette.",
+"astuce": "Compte environ 200 g par personne, avec pommes de terre, charcuterie et cornichons."
+},
+{
+"oui": "rape",
+"non": "carotte",
+"texte": "Fromage râpé, pour les pâtes, les gratins et les croque-monsieur.",
+"astuce": "Il se congèle : tu en prends une poignée quand il faut."
+},
+{
+"oui": "^(boursin|apericube|des de fromage|cubes)",
+"texte": "Petits fromages pour l’apéro ou pour tartiner.",
+"astuce": "Sors-les du frigo un quart d’heure avant de servir."
+},
+{
+"oui": "^creme de brie",
+"texte": "Fromage à tartiner doux, au goût de brie.",
+"astuce": "Bon sur du pain grillé, ou fondu dans une sauce."
+},
+{
+"oui": "tartiner philadelphia",
+"texte": "Fromage frais à tartiner, doux et crémeux.",
+"astuce": "Utilise-le aussi pour un cheesecake ou pour lier une sauce."
+},
+{
+"oui": "heks|tartinade",
+"texte": "Tartinade au fromage frais et aux herbes, à étaler ou à servir en dip.",
+"astuce": "À l’apéro avec des crackers ou des légumes crus, ou dans un wrap."
+},
+{
+"oui": "^fromage",
+"texte": "Fromage en tranches, prêt pour les tartines et les croque-monsieur.",
+"astuce": "Referme bien le paquet pour éviter qu’il sèche."
+},
+{
+"oui": "^lait",
+"non": "corps",
+"texte": "Lait sans lactose, plus facile à digérer quand on supporte mal le lactose.",
+"astuce": "Une fois ouvert, garde-le au frigo quelques jours seulement. Attention : il ne convient pas en cas d’allergie au lait."
+},
+{
+"oui": "^creme.*(culinaire|fouetter|solo|campina)",
+"texte": "Crème pour les sauces, les soupes ou les desserts.",
+"astuce": "Pour la chantilly, prends une crème à 30 % ou plus et mets le bol au froid avant."
+},
+{
+"oui": "danette|mousse|dessert",
+"texte": "Petit dessert crémeux prêt à manger.",
+"astuce": "À garder au frigo. Regarde la date avant de faire un stock."
+},
+{
+"oui": "^pate .*(feuilletee|pizza|brisee)",
+"texte": "Pâte déjà étalée, pour une tarte, une pizza ou des feuilletés.",
+"astuce": "Sors-la 10 minutes avant : elle se déroule sans casser. Pique le fond avant de garnir."
+},
+{
+"oui": "^chips",
+"texte": "Chips croustillantes pour l’apéro.",
+"astuce": "Une grande quantité en promo ? Vérifie la date, les chips se gardent plusieurs semaines fermées."
+},
+{
+"oui": "cacahuete",
+"texte": "Cacahuètes enrobées et croquantes, à grignoter.",
+"astuce": "À éviter pour les petits enfants et en cas d’allergie aux arachides."
+},
+{
+"oui": "huile d.olive",
+"texte": "Huile d’olive pour la salade et la cuisson douce.",
+"astuce": "Garde-la à l’abri de la lumière et de la chaleur. Compare le prix au litre."
+},
+{
+"oui": "miel",
+"texte": "Miel ou pain d’épices, pour les tartines, le thé ou un gâteau.",
+"astuce": "Miel durci ? Mets le pot dans de l’eau tiède. Jamais de miel avant 1 an."
+},
+{
+"oui": "^pates\\b",
+"texte": "Pâtes sèches, à garder longtemps dans l’armoire.",
+"astuce": "Une grande casserole, de l’eau bien salée, et un peu d’eau de cuisson dans la sauce."
+},
+{
+"oui": "^sauces? pour pates",
+"texte": "Sauce prête pour les pâtes, à réchauffer quelques minutes.",
+"astuce": "Ajoute des légumes ou de la viande hachée pour un repas complet."
+},
+{
+"oui": "^sauces? chaude",
+"texte": "Sauce prête à chauffer, pour la viande, les frites ou les légumes.",
+"astuce": "Chauffe-la doucement en remuant, sans la faire bouillir."
+},
+{
+"oui": "^sauce|^mayonnaise|^ketchup",
+"texte": "Sauce froide pour les frites, les snacks et les sandwichs.",
+"astuce": "Une fois ouverte, garde-la au frigo."
+},
+{
+"oui": "^(cafe|grains de cafe)",
+"texte": "Café pour la machine ou le percolateur.",
+"astuce": "Garde-le bien fermé, à l’abri de la lumière. En grains, mouds-le au dernier moment."
+},
+{
+"oui": "^the ",
+"texte": "Thé en sachets.",
+"astuce": "Thé vert : une eau autour de 80 °C, pas bouillante, sinon il devient amer."
+},
+{
+"oui": "nesquik|nescafe",
+"texte": "Boisson en poudre : cacao pour les enfants ou café instantané, selon ton choix.",
+"astuce": "Garde la boîte bien fermée, au sec."
+},
+{
+"oui": "ferrero|godiva|praline",
+"texte": "Boîte de chocolats fins, à offrir ou à partager.",
+"astuce": "Garde-les au frais mais pas au frigo : le chocolat y blanchit."
+},
+{
+"oui": "^chocolat",
+"texte": "Chocolat en tablette ou en barre, pour le goûter ou le dessert.",
+"astuce": "Au sec et au frais, il se garde des mois."
+},
+{
+"oui": "^macaron",
+"texte": "Petits macarons fourrés, pour le dessert ou le café.",
+"astuce": "Sors-les du frigo un peu avant de servir : ils sont plus moelleux."
+},
+{
+"oui": "^donut",
+"texte": "Beignets ronds et moelleux, avec différents nappages.",
+"astuce": "À manger le jour même. Sinon, congèle-les."
+},
+{
+"oui": "biscuit|mikado",
+"texte": "Biscuits pour le goûter ou le café.",
+"astuce": "Mets-les dans une boîte fermée après ouverture : ils restent croquants."
+},
+{
+"oui": "sirop",
+"texte": "Sirop à mélanger avec de l’eau gazeuse, pour faire ses limonades à la maison.",
+"astuce": "Un petit bouchon suffit pour un grand verre. Une bouteille donne plusieurs litres."
+},
+{
+"oui": "^eau\\b",
+"texte": "Eau gazeuse ou plate, en pack.",
+"astuce": "Compare le prix au litre, pas le prix du pack."
+},
+{
+"oui": "kidibul|^jus",
+"texte": "Boisson aux fruits, pour les enfants et les fêtes.",
+"astuce": "Sers bien frais. Une fois ouverte, garde la bouteille au frigo."
+},
+{
+"oui": "coca|pepsi|sprite|fanta",
+"texte": "Boisson gazeuse en grandes bouteilles.",
+"astuce": "Compare le prix au litre entre magasins : il change beaucoup d’une semaine à l’autre."
+},
+{
+"oui": "sans alcool",
+"texte": "Boisson pétillante sans alcool, pour trinquer.",
+"astuce": "Sers bien frais, dans une flûte."
+},
+{
+"oui": "prosecco|champagne|cava|cremant",
+"texte": "Vin pétillant, à servir à l’apéro. Contient de l’alcool.",
+"astuce": "Mets-le au frigo 3 heures avant. L’abus d’alcool nuit à la santé, vente interdite aux mineurs."
+},
+{
+"oui": "jupiler|stella|biere|duvel",
+"texte": "Bière belge blonde. Contient de l’alcool.",
+"astuce": "La vidange (consigne) peut s’ajouter au prix. L’abus d’alcool nuit à la santé, vente interdite aux mineurs."
+},
+{
+"oui": "shampo",
+"texte": "Shampoing pour laver les cheveux.",
+"astuce": "Choisis selon tes cheveux : secs, gras, colorés. Une noisette suffit."
+},
+{
+"oui": "gel douche",
+"texte": "Gel douche pour tous les jours.",
+"astuce": "En lot, il se garde longtemps : bon produit à stocker."
+},
+{
+"oui": "bain de bouche",
+"texte": "Bain de bouche, en plus du brossage des dents.",
+"astuce": "Il ne remplace pas la brosse à dents. Ne pas avaler, et lis l’âge conseillé."
+},
+{
+"oui": "deodorant",
+"texte": "Déodorant pour rester frais toute la journée.",
+"astuce": "En lot, regarde si tu peux mélanger les parfums."
+},
+{
+"oui": "rasoir",
+"texte": "Lames de rechange pour rasoir.",
+"astuce": "Vérifie que les lames vont bien sur ton manche. Rince et sèche : elles durent plus longtemps."
+},
+{
+"oui": "eau de (toilette|parfum)",
+"texte": "Eau de toilette : un parfum léger pour la journée.",
+"astuce": "Compare le prix aux 100 ml. Le prix barré est souvent un prix conseillé, pas le vrai prix des autres magasins."
+},
+{
+"oui": "^brosses? a dents electrique",
+"texte": "Brosse à dents électrique rechargeable.",
+"astuce": "Pense au prix des brossettes : à changer tous les 3 mois environ."
+},
+{
+"oui": "dreft vaisselle|liquide vaisselle",
+"texte": "Liquide pour laver la vaisselle à la main, efficace contre la graisse.",
+"astuce": "Une petite dose suffit. Laisse tremper les plats gras avec quelques gouttes."
+},
+{
+"oui": "lave-vaisselle|^finish",
+"non": "^lave-vaisselle",
+"texte": "Tablettes pour le lave-vaisselle.",
+"astuce": "Compare le prix par tablette, pas le prix du paquet."
+},
+{
+"oui": "adoucissant|dash et lenor",
+"texte": "Produit pour le linge : il parfume et adoucit.",
+"astuce": "Pas d’adoucissant sur les essuies et les vêtements de sport : ils absorbent moins bien."
+},
+{
+"oui": "lessive|ariel|dash|coral",
+"texte": "Lessive pour laver le linge en machine.",
+"astuce": "Compare le prix par lavage. Garde les capsules loin des enfants."
+},
+{
+"oui": "essuie-tout|papier toilette",
+"texte": "Papier absorbant pour la cuisine ou la maison.",
+"astuce": "Il ne périme pas : c’est le bon moment pour faire un stock."
+},
+{
+"oui": "couches",
+"texte": "Couches pour bébé.",
+"astuce": "Compare le prix par couche. Ne stocke pas trop la même taille : bébé grandit vite."
+},
+{
+"oui": "housse de couette|draps?",
+"texte": "Linge de lit : une housse pour habiller ta couette.",
+"astuce": "Mesure ta couette avant d’acheter, et lave le linge une fois avant de l’utiliser."
+},
+{
+"oui": "^pull",
+"texte": "Pull pour homme.",
+"astuce": "Lave-le à l’envers, à basse température, pour qu’il garde sa forme."
+},
+{
+"oui": "coussin chauffant",
+"texte": "Coussin chauffant rechargeable, pour avoir chaud sans fil.",
+"astuce": "Lis la notice, ne t’endors pas dessus et ne l’utilise pas pour un bébé."
+},
+{
+"oui": "tournevis",
+"texte": "Lot de tournevis pour les petites réparations.",
+"astuce": "Prends toujours la pointe à la bonne taille : la vis ne s’abîme pas."
+},
+{
+"oui": "outils",
+"texte": "Coffret avec les outils de base pour la maison.",
+"astuce": "Compte les outils utiles, pas seulement le nombre de pièces : les embouts comptent aussi."
+},
+{
+"oui": "fumee",
+"texte": "Détecteurs qui sonnent quand il y a de la fumée.",
+"astuce": "Un par étage au minimum, au plafond. Teste-les une fois par mois."
+},
+{
+"oui": "camera",
+"texte": "Caméra pour surveiller l’intérieur depuis ton téléphone.",
+"astuce": "Change le mot de passe dès le premier jour et préviens les personnes de la maison."
+},
+{
+"oui": "^tele",
+"texte": "Télévision pour regarder les chaînes et les applications de films.",
+"astuce": "43 pouces : environ 1,5 m de recul. Regarde le nombre de prises HDMI et l’étiquette énergie."
+},
+{
+"oui": "omnibook|galaxy book|pc portable|ordinateur",
+"texte": "Ordinateur portable pour le travail, l’école et internet.",
+"astuce": "Pour être tranquille plusieurs années : 16 Go de mémoire et 512 Go de stockage."
+},
+{
+"oui": "clavier",
+"texte": "Clavier et souris sans fil pour l’ordinateur.",
+"astuce": "Vérifie la disposition : en Belgique, c’est AZERTY belge."
+},
+{
+"oui": "\\bssd\\b",
+"texte": "Disque externe rapide pour sauver tes photos et tes fichiers.",
+"astuce": "Garde toujours une deuxième copie de tes photos importantes ailleurs."
+},
+{
+"oui": "galaxy z",
+"texte": "Téléphone Android qui se plie en deux.",
+"astuce": "Demande la garantie sur l’écran pliable et le prix d’une réparation."
+},
+{
+"oui": "casque",
+"texte": "Casque audio sans fil à réduction de bruit.",
+"astuce": "Essaie-le en magasin si tu peux : le confort compte autant que le son."
+},
+{
+"oui": "ecouteurs",
+"texte": "Petits écouteurs sans fil avec boîtier de charge.",
+"astuce": "Regarde l’autonomie avec et sans le boîtier, et la résistance à l’eau pour le sport."
+},
+{
+"oui": "homepod|enceinte",
+"texte": "Petite enceinte connectée pour la musique et la maison.",
+"astuce": "Le HomePod marche surtout avec un iPhone ou un iPad."
+},
+{
+"oui": "^aspirateur robot",
+"texte": "Robot qui aspire et lave le sol tout seul.",
+"astuce": "Range les câbles et les petits objets avant. Compte aussi le prix des sacs et des lingettes."
+},
+{
+"oui": "^aspirateur laveur",
+"texte": "Aspirateur sans fil qui aspire et lave en même temps les sols durs.",
+"astuce": "Pas pour les tapis. Vide et rince le bac après chaque usage, sinon il sent mauvais."
+},
+{
+"oui": "^aspirateur",
+"texte": "Aspirateur balai sans fil, léger et rapide à sortir.",
+"astuce": "Regarde l’autonomie en mode normal et si la batterie se remplace."
+},
+{
+"oui": "^seche-linge",
+"texte": "Sèche-linge pour gagner du temps en hiver.",
+"astuce": "Choisis de préférence une pompe à chaleur : elle consomme beaucoup moins. Nettoie le filtre à chaque fois."
+},
+{
+"oui": "^lave-linge",
+"texte": "Machine à laver le linge.",
+"astuce": "7 à 8 kg vont bien pour une famille de 3 ou 4. Regarde l’étiquette énergie et le bruit à l’essorage."
+},
+{
+"oui": "^frigo",
+"texte": "Petit frigo à glisser sous un plan de travail, pour un studio ou un bureau.",
+"astuce": "Mesure bien la place et laisse un peu d’espace derrière pour l’air."
+},
+{
+"oui": "^four",
+"texte": "Four à intégrer dans un meuble de cuisine.",
+"astuce": "Vérifie les dimensions de la niche et la puissance de ta prise avant d’acheter."
+},
+{
+"oui": "airfryer",
+"texte": "Friteuse à air chaud : du croustillant avec très peu d’huile.",
+"astuce": "Ne remplis pas trop le panier et secoue à mi-cuisson."
+},
+{
+"oui": "^machine (a cafe|espresso)",
+"texte": "Machine à café pour faire un espresso à la maison.",
+"astuce": "Pense au détartrage régulier. Avec du café en grains, la tasse coûte moins cher qu’en capsule."
+},
+{
+"oui": "raclette|gril",
+"texte": "Appareil à poser sur la table pour une raclette ou un gril entre amis.",
+"astuce": "Compte les poêlons : un par personne. Regarde si la plaque passe au lave-vaisselle."
+},
+{
+"oui": "fondue",
+"texte": "Appareil pour une fondue à table : viande, bouillon ou fromage.",
+"astuce": "Pour la viande, choisis une température réglable et garde les enfants à distance."
+},
+{
+"oui": "gaufrier",
+"texte": "Appareil pour faire des gaufres à la maison.",
+"astuce": "Laisse-le bien chauffer avant la première gaufre et graisse les plaques."
+},
+{
+"oui": "bouilloire",
+"texte": "Bouilloire électrique pour le thé, le café et la cuisine.",
+"astuce": "Un peu de vinaigre blanc dilué enlève le calcaire. Ne chauffe que l’eau utile."
+},
+{
+"oui": "^batteur",
+"texte": "Batteur à main pour les blancs en neige, la crème et les pâtes légères.",
+"astuce": "Commence à petite vitesse, sinon la farine vole partout."
+},
+{
+"oui": "mixeur",
+"texte": "Mixeur plongeant pour les soupes et les sauces, directement dans la casserole.",
+"astuce": "Débranche-le toujours avant de nettoyer la lame."
+},
+{
+"oui": "kitchenaid|robot patissier",
+"texte": "Robot pâtissier pour pétrir, mélanger et fouetter sans effort.",
+"astuce": "Garde de la place sur le plan de travail : il est lourd et tu l’utiliseras plus s’il reste sorti."
+},
+{
+"oui": "fer a repasser",
+"texte": "Fer à vapeur pour le repassage.",
+"astuce": "Vide le réservoir après usage, contre le calcaire."
+},
+{
+"oui": "purificateur",
+"texte": "Purificateur d’air, avec un filtre qui retient les poussières.",
+"astuce": "Regarde la surface conseillée et le prix du filtre de rechange."
+},
+{
+"oui": "tondeuse",
+"texte": "Tondeuse pour la barbe, les cheveux et le corps, avec plusieurs sabots.",
+"astuce": "Commence avec le sabot le plus long, tu peux toujours raccourcir."
+},
+{
+"oui": "lego",
+"texte": "Jeu de construction LEGO.",
+"astuce": "Regarde l’âge conseillé : les petites pièces ne vont pas avant 3 ans."
+},
+{
+"oui": "^jeu",
+"texte": "Jeu pour jouer en famille.",
+"astuce": "Regarde l’âge et le nombre de joueurs sur la boîte."
+}
+],
+"rayons": {
+"Boissons": [
+"Boisson en promo.",
+"Compare le prix au litre."
+],
+"Alcool": [
+"Boisson alcoolisée en promo.",
+"L’abus d’alcool nuit à la santé, vente interdite aux mineurs."
+],
+"Épicerie": [
+"Produit d’épicerie en promo.",
+"Vérifie la date avant de faire un stock."
+],
+"Frais": [
+"Produit frais en promo.",
+"Regarde la date : n’achète que ce que tu vas manger."
+],
+"Viande et poisson": [
+"Produit frais du rayon viande et poisson.",
+"Garde-le au frigo et mange-le vite, ou congèle-le."
+],
+"Fruits et légumes": [
+"Fruit ou légume frais.",
+"Choisis-le bien ferme et mange-le vite."
+],
+"Surgelés": [
+"Produit surgelé.",
+"Prends-le en dernier dans le magasin et range-le vite au congélateur."
+],
+"Hygiène et beauté": [
+"Produit de soin ou d’hygiène.",
+"Compare le prix au litre ou à la pièce."
+],
+"Linge et ménage": [
+"Produit pour le linge ou la maison.",
+"Garde-le loin des enfants."
+],
+"Maison": [
+"Article pour la maison.",
+"Regarde les dimensions avant d’acheter."
+],
+"Électronique": [
+"Appareil en promo.",
+"Compare le modèle exact dans deux magasins et garde ton ticket pour la garantie."
+],
+"Bébé et enfants": [
+"Produit pour bébé ou enfant.",
+"Regarde l’âge conseillé."
+],
+"Animaux": [
+"Produit pour animaux.",
+"Regarde l’espèce, l’âge et la taille conseillés."
+],
+"Jouets": [
+"Jouet en promo.",
+"Regarde l’âge conseillé."
+]
+}
+}

@@ -1,0 +1,6 @@
+[
+  { "nom": "releve-de-depart", "type": "json", "url": "public/promos.json", "autorise": true },
+  { "nom": "exemple-folder", "type": "folder", "magasin": "Nom du magasin", "url": "https://exemple.be/folder.pdf", "autorise": false },
+  { "nom": "exemple-partenaire", "type": "flux", "magasin": "Coolblue", "rayon": "Électronique", "url": "adresse du flux donnée par Awin", "autorise": false },
+  { "nom": "exemple-flux", "type": "json", "magasin": "Nom du magasin", "url": "https://exemple.be/promos.json", "liste": "offers", "champs": { "produit": "title", "prix": "price", "normal": "old_price", "debut": "start", "fin": "end", "mecanique": "promo" }, "autorise": false }
+]

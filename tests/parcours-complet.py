@@ -1,0 +1,127 @@
+import json,os,shutil,subprocess,sys,threading,http.server,functools,tempfile,re
+from datetime import date,timedelta
+from playwright.sync_api import sync_playwright
+SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public');W=tempfile.mkdtemp();D=W+'/site';shutil.copytree(SRC,D)
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(s,*a):pass
+    def end_headers(s): s.send_header('ETag',str(os.stat(D+'/promos.json').st_mtime_ns));super().end_headers()
+    def send_head(s): del s.headers['If-Modified-Since'];return super().send_head()
+s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=D));threading.Thread(target=s.serve_forever,daemon=True).start();U=f'http://127.0.0.1:{s.server_port}/'
+ok=ko=0
+def v(nom,c,info=''):
+    global ok,ko
+    if c: ok+=1
+    else: ko+=1
+    print('OK ' if c else 'KO ',nom,'' if c else info)
+def maj(jour,neuf):
+    json.dump(neuf,open(W+'/n.json','w'));r=subprocess.run(['python3','-I',os.path.join(os.path.dirname(os.path.abspath(__file__)),'maj.py'),D+'/promos.json',W+'/n.json',jour,W+'/out.json',D+'/img/catalogue.json'],capture_output=True,text=True)
+    if r.returncode==0: shutil.copy(W+'/out.json',D+'/promos.json')
+    return r
+lire=lambda:json.load(open(D+'/promos.json'))
+B26=lire()
+def ids(g): return g.evaluate("[...document.querySelectorAll('#promos-l [data-add]')].map(b=>b.dataset.add)")
+def photos(g):
+    n=g.locator('#promos-l img').count()
+    return g.evaluate("""async()=>{const l=[...document.querySelectorAll('#promos-l img,#rue img,#trio img')];l.forEach(i=>i.loading='eager');await Promise.all(l.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));return l.filter(i=>!i.naturalWidth).map(i=>i.src)}""")
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'),args=["--no-sandbox"])
+    c=b.new_context(viewport={"width":390,"height":844},locale="fr-BE",timezone_id="Europe/Brussels");g=c.new_page();er=[];g.on("pageerror",lambda e:er.append(str(e)));g.on("response",lambda r:r.status>=400 and 'favicon' not in r.url and er.append(r.url))
+    def jour(d,h="09:00:00"): g.clock.set_fixed_time(f"{d}T{h}+01:00");g.goto(U);g.wait_for_function("document.querySelector('#compte').textContent");g.wait_for_timeout(150)
+    # --- 26/12 : visite, essai, liste, panier, alertes
+    jour('2026-12-26');v('sans essai : 8 promos',len(ids(g))==8);v('message « autres promos »',str(len(B26)-8) in g.inner_text('#verrou'),g.inner_text('#verrou'))
+    g.evaluate("location.hash='tarif'");g.wait_for_timeout(150);g.click("[data-essai='1']");g.wait_for_timeout(250)
+    v('essai : toutes les promos',len(ids(g))==len(B26));v('toutes les photos se chargent',photos(g)==[],photos(g)[:3])
+    v('photo fidèle, sinon nom écrit',g.locator('#promos-l img').count()==sum('photo' in x for x in B26) and g.locator('#promos-l .nue').count()==sum('photo' not in x for x in B26))
+    v('remise affichée = remise calculée',g.evaluate("""P=>[...document.querySelectorAll('#promos-l article')].every(a=>{const p=P.find(p=>p.id===a.querySelector('[data-add]').dataset.add);return a.querySelector('.pct').textContent==='-'+Math.round((1-p.prix/p.normal)*100)+'%'})""",B26))
+    demain=[x for x in B26 if x['fin']=='2026-12-27'];long=[x for x in B26 if x['fin']>='2027-01-24'];v('données : des promos finissent le 27/12',len(demain)>5)
+    X,Y=demain[0],long[0]
+    for q in(X,Y): g.click(f"#promos-l [data-add='{q['id']}']")
+    v('liste : compteur (2)','(2)' in g.inner_text('#menu'))
+    def tri(k): g.select_option('#tri',k);g.wait_for_timeout(80);return ids(g)
+    M={x['id']:x for x in B26}
+    l=tri('fin');v('tri par date de fin',all(M[a]['fin']<=M[z]['fin'] or M[a].get('sansfin') or M[z].get('sansfin') for a,z in zip(l,l[1:])))
+    l=tri('prix');v('tri par prix',all(M[a]['prix']<=M[z]['prix'] for a,z in zip(l,l[1:])));tri('top')
+    bad=[]
+    for m in sorted({x['magasin'] for x in B26}):
+        g.select_option('#mag',m);g.wait_for_timeout(20)
+        if sorted(ids(g))!=sorted(x['id'] for x in B26 if x['magasin']==m): bad.append(m)
+    v('filtre magasin : 25 sur 25',not bad and len({x['magasin'] for x in B26})==25,bad);g.select_option('#mag','')
+    bad=[]
+    for r in sorted({x['rayon'] for x in B26}):
+        g.locator(f'#rue [data-r="{r}"]').click();g.wait_for_timeout(20)
+        if sorted(ids(g))!=sorted(x['id'] for x in B26 if x['rayon']==r): bad.append(r)
+    v('filtre rayon : tous',not bad,bad);g.locator('#rue [data-r=""]').click()
+    for q,att in [('coca','coca'),('TÉLÉ','télé'),('koffie','café'),('luiers','couches'),('stofzuiger','aspirateur'),('wasmiddel','lessive'),('chat','chat'),('hond','chien'),('viande','viande'),('kip','poulet'),('frites','frites'),('poisson','poisson')]:
+        g.fill('#q',q);g.wait_for_timeout(230);t=g.locator('#promos-l h3').all_inner_texts();v(f'recherche « {q} »',len(t)>0,t)
+    g.fill('#q','zzzz');g.wait_for_timeout(230);v('recherche sans résultat : message clair',len(g.inner_text('#verrou'))>10);g.fill('#q','');g.wait_for_timeout(230)
+    # fiches : toutes les ouvrir et comparer avec les données
+    mauvais=[]
+    for q in B26:
+        r=g.evaluate("id=>{document.querySelector(`#promos-l [data-fiche=\"${id}\"]`).click();const d=document.querySelector('#fiche'),o={o:d.open,t:d.innerText,n:d.querySelectorAll('section').length,s:[...d.querySelectorAll('section p')].every(p=>p.textContent.trim().length>5)};d.querySelector('[data-fermer]').click();return{...o,f:!d.open}}",q['id'])
+        e=lambda x:f"{x:,.2f}".replace(',',' ').replace('.',',')
+        tx=r['t'].replace('\u202f',' ').replace('\xa0',' ')
+        if not(r['o'] and r['f'] and r['s'] and r['n']>=3 and q['produit'] in tx and q['magasin'] in tx and e(q['prix']) in tx and e(q['normal']) in tx and 'undefined' not in tx and 'NaN' not in tx): mauvais.append((q['produit'],r))
+    v(f'fiches : les {len(B26)} s’ouvrent avec description, prix, explication et astuce',not mauvais,mauvais[:2])
+    v('cartes : description visible partout',g.evaluate("[...document.querySelectorAll('#promos-l .desc')].every(p=>p.textContent.length>10)"))
+    g.click(f"#promos-l [data-fiche='{long[1]['id']}']");g.click("#fiche [data-add]");v('fiche : ajout à la liste, bouton de la carte à jour',g.get_attribute(f"#promos-l [data-add='{long[1]['id']}']",'aria-pressed')=='true');g.click("#fiche [data-add]");g.keyboard.press('Escape');g.wait_for_timeout(80);v('fiche : Échap ferme et rend la place',g.evaluate("document.activeElement.dataset.fiche")==long[1]['id'])
+    g.evaluate("location.hash='panier'");g.wait_for_timeout(150);g.fill('#envie','pizza');g.press('#envie','Enter');g.wait_for_timeout(100);v('panier : produit ajouté','pizza' in g.inner_text('#envies'))
+    for n in '123': g.click(f"[data-arrets='{n}']");v(f'panier : {n} magasin(s) au plus',g.locator('#plan .etapes h2').count()<=int(n))
+    g.evaluate("location.hash='alertes'");g.wait_for_timeout(150);mot=X['produit'].split()[0];g.fill('#mot',X['produit']);g.press('#mot','Enter');g.wait_for_timeout(100);v('alerte trouvée le 26',X['magasin'] in g.inner_text('#mots'),g.inner_text('#mots'))
+    for lg,mo in [('nl','winkels'),('de','Geschäften'),('en','stores'),('fr','magasins')]: g.select_option('#langue',lg);g.wait_for_timeout(80);v(f'langue {lg}',mo in g.evaluate("document.querySelector('#resume').textContent") and g.evaluate("document.documentElement.lang")==lg)
+    # --- 27/12 : relevé du matin
+    vus=[x for x in B26 if x['fin']>='2026-12-27'][:60]
+    neuf=[{k:w for k,w in x.items() if k not in('id','releve')} for x in vus]
+    N=[dict(magasin='Lidl',produit='Télé Hisense 55 pouces',rayon='Électronique',mecanique='-50 %',prix=39.99,normal=79.98,debut='2026-12-27',fin='2026-12-30'),
+       dict(magasin='Colruyt',produit="Chocolat Côte d'Or noir",rayon='Épicerie',mecanique='1+1 gratuit',prix=2.5,debut='2026-12-27',fin='2027-01-05'),
+       dict(magasin='Fnac',produit='Imprimante inconnue',rayon='Électronique',mecanique='-30 %',prix=70,normal=100,sansfin=True),
+       dict(magasin='Aldi',produit='Prix faux',rayon='Frais',mecanique='-50 %',prix=9,normal=10,debut='2026-12-27',fin='2026-12-30'),
+       dict(magasin='Aldi',produit='Déjà finie',rayon='Frais',mecanique='-50 %',prix=1,normal=2,debut='2026-12-01',fin='2026-12-20')]
+    r=maj('2026-12-27',neuf+N);print('   ',r.stdout.strip());A27=lire();I=lambda L:{x['id'] for x in L}
+    v('27/12 mise à jour : aucune promo finie gardée',all(x['fin']>='2026-12-27' for x in A27))
+    v('27/12 toutes les promos encore valables restent',{x['id'] for x in B26 if x['fin']>='2026-12-27'}<=I(A27),{x['id'] for x in B26 if x['fin']>='2026-12-27'}-I(A27))
+    v('27/12 les 3 nouvelles sont ajoutées, les 2 fausses refusées',{x['produit'] for x in A27}-{x['produit'] for x in B26}=={n['produit'] for n in N[:3]})
+    jour('2026-12-27');v('site 27/12 = données du jour',set(ids(g))==I(A27));v('badge « Nouveau » sur les 3 seulement',g.locator('.neuf').count()==3,g.locator('.neuf').count())
+    f=lambda pr:g.evaluate("n=>[...document.querySelectorAll('#promos-l article')].find(a=>a.querySelector('h3').textContent===n)?.querySelector('img')?.src.split('/').pop()||'sans'",pr)
+    v('photo automatique : télé et chocolat, et aucune photo pour un produit inconnu',[f(n['produit']) for n in N[:3]]==['tele.webp','chocolat.webp','sans'],[f(n['produit']) for n in N[:3]]);v('photos du 27 chargées',photos(g)==[])
+    # --- nuit du 27 au 28, page restée ouverte, sans nouveau relevé
+    v('le 27, la promo X est encore là',X['id'] in ids(g))
+    g.clock.set_fixed_time("2026-12-28T00:01:00+01:00");g.evaluate("document.dispatchEvent(new Event('visibilitychange'))");g.wait_for_timeout(500)
+    fin27=lambda d:{x['id'] for x in lire() if x['fin']>=d}
+    v('minuit, page ouverte : les promos finies partent seules',set(ids(g))==fin27('2026-12-28') and X['id'] not in ids(g))
+    # --- jours suivants sans relevé (panne)
+    for d in ['2026-12-29','2026-12-30','2027-01-01','2027-01-04','2027-01-08']:
+        jour(d);v(f'{d} sans relevé : seules les promos valables ({len(ids(g))})',set(ids(g))==fin27(d))
+    jour('2026-12-28');g.evaluate("location.hash='liste'");g.wait_for_timeout(200);t=g.inner_text('#courses');v('liste : la promo finie est partie, l’autre reste',X['produit'] not in t and Y['produit'] in t,t)
+    g.evaluate("location.hash='alertes'");g.wait_for_timeout(150);v('alerte : ne propose plus la promo finie',str(X['prix']).replace('.',',') not in g.inner_text('#mots'),g.inner_text('#mots'))
+    v('sans date de fin : affichée 2 jours, puis retirée si non revue','imprimante' in ' '.join(fin27('2026-12-29')) and 'imprimante' not in ' '.join(fin27('2026-12-30')))
+    # --- relevé vide ou en panne
+    av=open(D+'/promos.json').read();r=maj('2026-12-28',[]);v('relevé vide : arrêt, rien n’est effacé',r.returncode!=0 and open(D+'/promos.json').read()==av)
+    # --- retour d'une promo revue avec une nouvelle date
+    Z=next(x for x in lire() if x['fin']=='2026-12-31');n=[{k:w for k,w in x.items() if k not in('id','releve')} for x in lire() if x['fin']>='2026-12-28' and x['id']!=Z['id']][:30]+[{**{k:w for k,w in Z.items() if k not in('id','releve')},'fin':'2027-01-10'}]
+    r=maj('2026-12-28',n);print('   ',r.stdout.strip());zz=[x for x in lire() if x['id']==Z['id']];v('promo prolongée : une seule fiche, nouvelle date',len(zz)==1 and zz[0]['fin']=='2027-01-10')
+    # --- 14 jours automatiques d'affilée
+    cur=date(2026,12,28);souci=[]
+    for k in range(14):
+        cur+=timedelta(1);J=cur.isoformat();avant=lire()
+        lus=[{k2:w for k2,w in x.items() if k2 not in('id','releve')} for x in avant if x['fin']>=J][:25]+[dict(magasin=f'Test{k%5}',produit=f'Fromage du jour {k}-{i}',rayon='Frais',mecanique='-40 %',prix=3,normal=5,debut=J,fin=(cur+timedelta(i%6)).isoformat()) for i in range(12)]
+        r=maj(J,lus);ap=lire()
+        if r.returncode or any(x['fin']<J for x in ap) or not {x['id'] for x in avant if x['fin']>=J}<=I(ap): souci.append((J,r.stdout))
+        jour(J);
+        if g.inner_text('#compte') and J<'2027-01-09' and set(ids(g))!=I(ap): souci.append((J,'site',len(ids(g)),len(ap)))
+    v('14 jours automatiques d’affilée (jusqu’au 11/01/2027)',not souci,souci)
+    jour('2027-01-08');g.evaluate("location.hash='tarif'");g.wait_for_timeout(100);v('essai : dernier jour','1' in g.inner_text('#o-t'),g.inner_text('#o-t'));jour('2027-01-09');v('essai fini : retour à 8 promos',len(ids(g))==8,len(ids(g)))
+    # --- fichier illisible
+    g.route('**/promos.json*',lambda r:r.abort());g.goto(U);g.wait_for_timeout(400);v('panne réseau : message, pas de page blanche',len(g.inner_text('#resume'))>10,g.inner_text('#resume'));g.unroute('**/promos.json*')
+    # --- clavier
+    shutil.copy(SRC+'/promos.json',D+'/promos.json');jour('2026-12-26');g.keyboard.press('Tab');v('clavier : lien « Aller aux promos » en premier',g.evaluate("document.activeElement.id")=='saut');g.keyboard.press('Enter');g.wait_for_timeout(100);v('clavier : le lien mène aux promos',g.evaluate("document.activeElement.id")=='compte')
+    for _ in range(3): g.keyboard.press('Tab')
+    g.keyboard.press('Enter');g.wait_for_timeout(100);v('clavier : ajouter une promo','(' in g.inner_text('#menu'))
+    # --- largeurs, modes
+    for w in(320,390,768,1360):
+        g.set_viewport_size({"width":w,"height":850});de=[]
+        for h in('promos','panier','alertes','liste','tarif','acces'):
+            g.evaluate(f"location.hash='{h}'");g.wait_for_timeout(100);o=g.evaluate("document.documentElement.scrollWidth-innerWidth");o>0 and de.append((h,o))
+        v(f'largeur {w} : rien ne dépasse',not de,de)
+    v('aucune erreur technique',not [e for e in er if 'promos.json' not in e],er)
+    b.close()
+print(ok,'réussis',ko,'ratés')

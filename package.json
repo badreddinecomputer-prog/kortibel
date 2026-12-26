@@ -1,0 +1,2 @@
+{ "name": "kortibel", "version": "0.1.0", "private": true, "type": "module", "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node --env-file-if-exists=.env serveur/index.js", "collecte": "node --env-file-if-exists=.env collecte/index.js", "test": "node --test tests/*.test.js" } }
