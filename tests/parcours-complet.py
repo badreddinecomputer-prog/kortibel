@@ -172,10 +172,35 @@ with sync_playwright() as p:
     for d,h in(('2026-12-26','19:00:00'),('2026-12-27','10:00:00'),('2026-12-31','18:30:00')):
         jour(d,h);g.evaluate("location.hash='semaine'");g.wait_for_timeout(150);j=g.inner_text('#sem .jour');v(f'semaine : jour de courses ouvrable, vu le {d}','dimanche' not in j and '1 janvier' not in j and '1er janvier' not in j,j)
     g.evaluate("location.hash='promos'");g.wait_for_timeout(100)
+    # --- au magasin
+    g.evaluate("localStorage.clear()");jour('2026-12-26');g.evaluate("location.hash='aumagasin'");g.wait_for_timeout(200)
+    def ver(of,p,x='',y='',s='',u='g',n=''):
+        g.fill('#c-n',n);g.click(f"[data-of='{of}']");g.fill('#c-p',p)
+        if g.locator('#z-x:visible').count(): g.fill('#c-x',x)
+        if g.locator('#z-y:visible').count(): g.fill('#c-y',y)
+        g.fill('#c-s',s);g.select_option('#c-u',u);g.click('#f-verif>.btn');g.wait_for_timeout(40);return g.inner_text('#verdict').replace('\u202f',' ').replace('\xa0',' ')
+    CAS=[(('1+1','3,50'),['Vraie promo','50 %','3,50 €','1,75 €']),(('2+1','4'),['Bonne remise','33 %','8,00 €','2,67 €']),(('3+1','2'),['Bonne remise','25 %','6,00 €','1,50 €']),(('1+2','9'),['Vraie promo','67 %','9,00 €','3,00 €']),(('2e','10'),['Bonne remise','25 %','15,00 €','7,50 €']),(('pc','10','20'),['Petite remise','20 %','8,00 €']),(('xy','3','2','7'),['Attention','7,00 €','3,50 €']),(('xy','6','2','6'),['Vraie promo','50 %']),(('0','2.99'),['Prix normal','2,99 €']),(('1+1','4','','','500','g'),['4,00 € le kilo']),(('0','1,50','','','1,5','L'),['1,00 € le litre'])]
+    kos=[(c,r) for c,att in CAS for r in [ver(*c)] if not all(z in r for z in att)];v('vraie promo ? 11 calculs justes',not kos,kos)
+    g.fill('#c-p','');g.click('#f-verif>.btn');v('vraie promo ? sans prix : on aide','2,99' in g.inner_text('#c-i') and g.evaluate("document.activeElement.id")=='c-p')
+    g.select_option('#ou','Colruyt');ver('1+1','4',s='500',n='Café Lavazza Rossa');g.click('[data-pan]');ver('0','2',n='Pain');g.click('[data-pan]');x=g.inner_text('#pan').replace('\xa0',' ');v('panier en cours : total et gain','6,00 €' in x and '4,00 €' in x and 'Café Lavazza Rossa' in x,x[:200])
+    x=ver('0','3',s='500',n='café lavazza rossa');v('sans essai : comparaison réservée à Premium','Premium' in x and 'le 26' not in x,x)
+    g.click('[data-fini]');x=g.inner_text('#pan').replace('\xa0',' ');v('terminer : panier vidé, mois compté','6,00 € payés en 1 passage' in x and '0,00 €' in x,x[:300])
+    g.evaluate("location.hash='tarif'");g.wait_for_timeout(100);g.click("[data-essai='1']");g.wait_for_timeout(150);g.evaluate("location.hash='aumagasin'");g.wait_for_timeout(100)
+    x=ver('0','3',s='500',n='café lavazza rossa');v('carnet : déjà payé moins cher','déjà payé moins cher : 4,00 € le kilo, Colruyt, le 26 décembre' in x,x);v('produits semblables en promo ailleurs','Café Lavazza' in x and 'Jumbo' in x,x)
+    x=ver('1+2','3',s='500',n='Café Lavazza Rossa');v('carnet : meilleur prix','Ton meilleur prix jusqu’ici' in x,x)
+    c1=[y for y in B26 if y['magasin']=='Colruyt' and y['debut']<='2026-12-26'][0];g.evaluate(f"location.hash='promo={c1['id']}'");g.wait_for_timeout(200);g.click('#fiche [data-add]');g.keyboard.press('Escape');g.evaluate("location.hash='aumagasin'");g.wait_for_timeout(150);g.check(f"#pan [data-coche='{c1['id']}']");x=g.inner_text('#pan .chiffres b >> nth=0');v('ma liste au magasin : cocher ajoute au total',f"{c1['prix']:.2f}".replace('.',',') in x,x);v('le clavier reste sur la case cochée',g.evaluate("document.activeElement.dataset.coche")==c1['id'])
+    g.click('[data-fini]');g.wait_for_timeout(100);v('terminer : sorti de la liste',c1['id'] not in g.evaluate("JSON.parse(localStorage['ristou-1']).liste") and '2 passages' in g.inner_text('#pan'))
+    g.route('https://world.openfoodfacts.org/**',lambda r:r.fulfill(json={'product':{'product_name':'Nutella','brands':'Ferrero','quantity':'400 g'}} if '3017620422003' in r.request.url else {'status':0},headers={'access-control-allow-origin':'*'}))
+    def code(c): g.click('#b-scan');g.wait_for_timeout(250);g.fill('#code',c);g.press('#code','Enter');g.wait_for_timeout(250)
+    code('3017620422004');v('code-barres faux : refusé','pas complet' in g.inner_text('#sc-e'));g.keyboard.press('Escape');g.wait_for_timeout(80)
+    code('3017620422003');v('code-barres : nom et contenu trouvés',g.input_value('#c-n')=='Nutella Ferrero' and g.input_value('#c-s')=='400' and g.input_value('#c-u')=='g',g.input_value('#c-n'))
+    code('5400141000009' if False else '5410041001204');inc='inconnu' in g.inner_text('#c-i');g.fill('#c-n','Mon biscuit');g.click("[data-of='0']");g.fill('#c-p','2');g.click('#f-verif>.btn');g.click('[data-pan]');code('5410041001204');v('code inconnu : appris une fois, reconnu ensuite',inc and g.input_value('#c-n')=='Mon biscuit',g.input_value('#c-n'))
+    # --- point du jour
+    g.evaluate("location.hash='promos'");g.wait_for_timeout(150);x=g.inner_text('#point');fj=[y['id'] for y in B26 if y['debut']<='2026-12-26' and y['fin']<='2026-12-27' and not y.get('sansfin')];v('point du jour : ce qui finit',f'{len(fj)} finissent' in x and 'café' in x,x);g.click("[data-fil='f']");g.wait_for_timeout(100);v('point du jour : ouvre la bonne liste',sorted(ids(g))==sorted(fj));g.click("#types [data-t2='']")
     # --- largeurs, modes
     for w in(320,390,768,1360):
         g.set_viewport_size({"width":w,"height":850});de=[]
-        for h in('promos','semaine','panier','alertes','liste','tarif','acces'):
+        for h in('promos','aumagasin','semaine','panier','alertes','liste','tarif','acces'):
             g.evaluate(f"location.hash='{h}'");g.wait_for_timeout(100);o=g.evaluate("document.documentElement.scrollWidth-innerWidth");o>0 and de.append((h,o))
         v(f'largeur {w} : rien ne dépasse',not de,de)
     v('aucune erreur technique',not [e for e in er if 'promos.json' not in e],er)

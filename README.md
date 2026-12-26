@@ -88,6 +88,7 @@ Pour les supermarchés, demande par écrit le droit d'utiliser les images de leu
 
 - `public/recettes.json` : 49 plats simples. Chaque jour, le site choisit ceux dont les ingrédients sont en promo.
 - « Ma semaine » (dans `public/index.html`, fonction `semaine`) : choisit le jour, les magasins, les repas et les quantités selon la famille, le budget et les goûts. Tout se calcule sur le téléphone, sans IA et sans coût. Un plat de viande ou de poisson n'est proposé que si cette viande ou ce poisson est en promo.
+- « Au magasin » (dans `public/index.html`, fonctions `verifier`, `scanner`, `panVue`) : calcule la vraie remise d'une étiquette, lit un code-barres, compte le panier et garde un carnet de prix. Tout reste sur l'appareil, sauf le code-barres, envoyé à Open Food Facts pour trouver le nom (15 lectures par minute au plus, licence ODbL). `public/lib/zxing.js` (licence MIT) sert aux téléphones sans lecteur intégré.
 - `collecte/memoire-prix.js` et `collecte/historique.json` : la mémoire des prix, remplie chaque matin par le robot.
 - `collecte/pages.js` : fabrique, à chaque mise en ligne, une page par magasin, par rayon et par type de promo (français et néerlandais), plus `sitemap.xml` et `robots.txt`. Ces pages ne sont pas gardées dans le dépôt.
 - `collecte/a-verifier.js` : petit rapport lu par Claude chaque matin (noms à traduire, descriptions ou photos qui manquent).
