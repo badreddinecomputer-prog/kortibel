@@ -12,5 +12,5 @@ jobs:
       - run: LIENS=1 node outils/sonde.mjs $(cat outils/adresses.txt)
       - run: node outils/structure.mjs
       - run: |
-          pip -q install torch --index-url https://download.pytorch.org/whl/cpu && pip -q install argostranslate
+          pip -q install ctranslate2 sentencepiece
           python outils/trad.py
