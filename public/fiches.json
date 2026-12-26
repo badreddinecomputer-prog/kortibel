@@ -361,6 +361,11 @@
 "astuce": "Ne t’endors pas dessus et ne le donne pas à un bébé."
 },
 {
+"oui": "^vin (rouge|blanc|rose)",
+"texte": "Vin en bouteille, à garder au calme et à l’abri de la lumière. Contient de l’alcool.",
+"astuce": "Sers le blanc bien frais et ouvre le rouge un peu avant le repas. À boire avec modération."
+},
+{
 "oui": "^tables? ",
 "texte": "Table haute pliante, pratique pour une fête.",
 "astuce": "Repliée, elle se range derrière une porte."
