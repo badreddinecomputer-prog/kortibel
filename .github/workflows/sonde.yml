@@ -11,3 +11,6 @@ jobs:
         with: { node-version: 22 }
       - run: LIENS=1 node outils/sonde.mjs $(cat outils/adresses.txt)
       - run: node outils/structure.mjs
+      - run: |
+          pip -q install torch --index-url https://download.pytorch.org/whl/cpu && pip -q install transformers sentencepiece sacremoses
+          python outils/trad.py
