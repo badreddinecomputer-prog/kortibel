@@ -11,7 +11,7 @@ import { meilleures } from '../collecte/regles.js';
 import { collecter } from '../collecte/index.js';
 
 const PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json' };
 const PWA = '<link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/icone-180.png"><meta name="theme-color" content="#1d35c9"><script>navigator.serviceWorker?.register("/sw.js")</script>';
 class Refus extends Error { constructor(code, m) { super(m); this.code = code; } }
 

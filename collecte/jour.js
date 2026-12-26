@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { telecharger } from './web.js';
 import { fiches, lire, vraie } from './mine.js';
 import { francais } from './francais.js';
+import { memoriser } from './memoire-prix.js';
 import { photo, slug, norm, meilleures, RAYONS } from './regles.js';
 const SOURCE = 'https://thepromomine.be/', MINIMUM = 60;
 export const aujourdhui = () => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Brussels' }).format(new Date());
@@ -52,6 +53,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const F = new URL('../public/promos.json', import.meta.url), jour = aujourdhui();
   const html = (await telecharger(process.argv[2] || SOURCE)).toString();
   const { liste, bilan, lues, auto } = preparer(html, JSON.parse(await readFile(F)), jour);
+  const FH = new URL('./historique.json', import.meta.url), H = memoriser(liste, JSON.parse(await readFile(FH, 'utf8').catch(() => '{}')), jour);
+  await writeFile(FH, '{\n' + Object.entries(H).sort(([a], [b]) => a < b ? -1 : 1).map(([k, l]) => JSON.stringify(k) + ':' + JSON.stringify(l)).join(',\n') + '\n}\n');
   await writeFile(F, '[\n' + liste.map(p => JSON.stringify(p)).join(',\n') + '\n]\n');
   const n = {}; for (const p of liste) n[p.magasin] = (n[p.magasin] || 0) + 1;
   console.log(`${jour} : ${lues} fiches lues, ${auto} vraies promos du jour, ${liste.length} en ligne dans ${Object.keys(n).length} magasins`);

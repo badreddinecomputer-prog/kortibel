@@ -32,7 +32,7 @@ jobs:
         id: envoi
         run: |
           git config user.name "Kortibel" && git config user.email "actions@users.noreply.github.com"
-          git add public/promos.json
+          git add public/promos.json collecte/historique.json
           if git diff --cached --quiet; then echo "change=non" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "Promos du $(TZ=Europe/Brussels date +%d/%m/%Y)"
           git pull --rebase origin main && git push

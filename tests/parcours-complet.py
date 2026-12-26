@@ -127,6 +127,25 @@ with sync_playwright() as p:
     shutil.copy(SRC+'/promos.json',D+'/promos.json');jour('2026-12-26');g.keyboard.press('Tab');v('clavier : lien « Aller aux promos » en premier',g.evaluate("document.activeElement.id")=='saut');g.keyboard.press('Enter');g.wait_for_timeout(100);v('clavier : le lien mène aux promos',g.evaluate("document.activeElement.id")=='compte')
     for _ in range(3): g.keyboard.press('Tab')
     g.keyboard.press('Enter');g.wait_for_timeout(100);v('clavier : ajouter une promo','(' in g.inner_text('#menu'))
+    # --- mes magasins, plat du jour, liste cochée, liens directs, partage
+    g.evaluate("localStorage.clear()");jour('2026-12-26');v('plat du jour sans essai : ingrédients sans prix',g.locator('#repas h3').count()==1 and '€' not in g.inner_text('#repas'))
+    g.evaluate("location.hash='magasin=Colruyt'");g.wait_for_timeout(200);v('lien direct magasin sans essai : 3 promos',len(ids(g))==3 and all(M[i]['magasin']=='Colruyt' for i in ids(g)))
+    g.evaluate("location.hash='tarif'");g.wait_for_timeout(150);g.click("[data-essai='1']");g.wait_for_timeout(250);jour('2026-12-26')
+    noms=[]
+    for _ in range(14):
+        noms.append(g.inner_text('#repas h3'));z=g.evaluate("[...document.querySelectorAll('#repas [data-fiche]')].map(b=>b.dataset.fiche)");tot=sum(M[i]['prix'] for i in z)
+        if f'{tot:.2f}'.replace('.',',') not in g.inner_text('#repas .q') or any(M[i]['debut']>'2026-12-26' for i in z): noms.append('FAUX '+noms[-1])
+        g.click('[data-plat]')
+    v('plat du jour : prix justes, plats variés',len(set(noms))>=8 and not any('FAUX' in n for n in noms),noms)
+    g.click('#repas [data-tout]');g.wait_for_timeout(200);k=g.locator('[data-coche]').first;i=k.get_attribute('data-coche');k.check();eco=f"{M[i]['normal']-M[i]['prix']:.2f}".replace('.',',')
+    v('liste cochée : économie comptée',eco in g.inner_text('#gagne'),g.inner_text('#gagne'));jour('2026-12-26');g.evaluate("location.hash='liste'");g.wait_for_timeout(150);v('économie gardée après rechargement',eco in g.inner_text('#gagne'))
+    n=g.locator('[data-coche]').count();g.click('[data-vide]');v('enlever les produits cochés',g.locator('[data-coche]').count()==n-1 and eco in g.inner_text('#gagne'))
+    g.evaluate("window.open=(u)=>{window.vu=u};navigator.share=undefined");g.evaluate(f"location.hash='promo={i}'");g.wait_for_timeout(200);v('lien partagé : ouvre la bonne fiche',M[i]['produit'] in g.inner_text('#f-n'))
+    g.click('#fiche [data-part]');g.wait_for_timeout(100);u=g.evaluate("decodeURIComponent(window.vu||'')");v('partage WhatsApp : produit, prix et lien',u.startswith('https://wa.me/') and M[i]['produit'] in u and '#promo='+i in u,u)
+    g.keyboard.press('Escape');g.evaluate("location.hash='promo=nexiste-pas'");g.wait_for_timeout(150);v('lien d’une promo finie : on le dit',g.locator('#fiche[open]').count()==1 and 'finie' in g.inner_text('#fiche'));g.keyboard.press('Escape')
+    g.click('#mags-t');g.click("[data-g='Aldi']");g.click("[data-g='Lidl']");g.wait_for_timeout(100);v('mes magasins : tout le site suit',sorted(ids(g))==sorted(x['id'] for x in B26 if x['magasin'] in('Aldi','Lidl')))
+    jour('2026-12-26');v('mes magasins : gardés après rechargement',len(ids(g))==sum(x['magasin'] in('Aldi','Lidl') for x in B26));g.evaluate("location.hash='liste'");g.wait_for_timeout(100);v('la liste garde les autres magasins',g.locator('[data-coche]').count()==n-1)
+    g.evaluate("location.hash='promos'");g.wait_for_timeout(100);g.click('#mags-t');g.click("[data-g='']")
     # --- largeurs, modes
     for w in(320,390,768,1360):
         g.set_viewport_size({"width":w,"height":850});de=[]
