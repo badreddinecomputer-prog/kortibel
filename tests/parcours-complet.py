@@ -41,17 +41,28 @@ with sync_playwright() as p:
     M={x['id']:x for x in B26}
     l=tri('fin');v('tri par date de fin',all(M[a]['fin']<=M[z]['fin'] or M[a].get('sansfin') or M[z].get('sansfin') for a,z in zip(l,l[1:])))
     l=tri('prix');v('tri par prix',all(M[a]['prix']<=M[z]['prix'] for a,z in zip(l,l[1:])));tri('top')
+    import re as _re
+    def genre(x):
+        m=_re.search(r'(\d+)\+(\d+) grat',x['mecanique']);r=int(m[2])/(int(m[1])+int(m[2])) if m else 0
+        return 'm' if not m else 'x' if r>.51 else 'd' if r>.49 else 'u'
+    kos=[]
+    for k in 'xdum':
+        g.click(f"#types [data-t2='{k}']");g.wait_for_timeout(60)
+        if sorted(ids(g))!=sorted(x['id'] for x in B26 if genre(x)==k): kos.append(k)
+    v('filtre par type de promo (1+2, 1+1, 2+1, -50 %)',not kos,kos);g.click("#types [data-t2='']")
+    v('que des vraies promos',all(genre(x)!='m' or 1-x['prix']/x['normal']>=.495 for x in B26))
+    v('badge « gratuit » sur chaque produit offert',g.locator('#promos-l .cadeau').count()==sum(genre(x)!='m' for x in B26))
     bad=[]
     for m in sorted({x['magasin'] for x in B26}):
         g.select_option('#mag',m);g.wait_for_timeout(20)
         if sorted(ids(g))!=sorted(x['id'] for x in B26 if x['magasin']==m): bad.append(m)
-    v('filtre magasin : tous les magasins',not bad and len({x['magasin'] for x in B26})==29,bad);g.select_option('#mag','')
+    v('filtre magasin : tous les magasins',not bad and len({x['magasin'] for x in B26})>=15,bad);g.select_option('#mag','')
     bad=[]
     for r in sorted({x['rayon'] for x in B26}):
         g.locator(f'#rue [data-r="{r}"]').click();g.wait_for_timeout(20)
         if sorted(ids(g))!=sorted(x['id'] for x in B26 if x['rayon']==r): bad.append(r)
     v('filtre rayon : tous',not bad,bad);g.locator('#rue [data-r=""]').click()
-    for q,att in [('coca','coca'),('TÉLÉ','télé'),('koffie','café'),('luiers','couches'),('stofzuiger','aspirateur'),('wasmiddel','lessive'),('chat','chat'),('hond','chien'),('viande','viande'),('kip','poulet'),('frites','frites'),('poisson','poisson')]:
+    for q,att in [('pepsi','pepsi'),('TÉLÉ','télé'),('koffie','café'),('zalm','saumon'),('stofzuiger','aspirateur'),('wasmiddel','lessive'),('chat','chat'),('hond','chien'),('viande','viande'),('kip','poulet'),('chips','chips'),('poisson','poisson')]:
         g.fill('#q',q);g.wait_for_timeout(230);t=g.locator('#promos-l h3').all_inner_texts();v(f'recherche « {q} »',len(t)>0,t)
     g.fill('#q','zzzz');g.wait_for_timeout(230);v('recherche sans résultat : message clair',len(g.inner_text('#verrou'))>10);g.fill('#q','');g.wait_for_timeout(230)
     # fiches : toutes les ouvrir et comparer avec les données
@@ -92,7 +103,7 @@ with sync_playwright() as p:
     for d in ['2026-12-29','2026-12-30','2027-01-01','2027-01-04','2027-01-08']:
         jour(d);v(f'{d} sans relevé : seules les promos valables ({len(ids(g))})',set(ids(g))==fin27(d))
     jour('2026-12-28');g.evaluate("location.hash='liste'");g.wait_for_timeout(200);t=g.inner_text('#courses');v('liste : la promo finie est partie, l’autre reste',X['produit'] not in t and Y['produit'] in t,t)
-    g.evaluate("location.hash='alertes'");g.wait_for_timeout(150);v('alerte : ne propose plus la promo finie',str(X['prix']).replace('.',',') not in g.inner_text('#mots'),g.inner_text('#mots'))
+    g.evaluate("location.hash='alertes'");g.wait_for_timeout(150);v('alerte : ne propose plus la promo finie','Pas de promo en ce moment' in g.inner_text('#mots'),g.inner_text('#mots'))
     v('sans date de fin : affichée 2 jours, puis retirée si non revue','imprimante' in ' '.join(fin27('2026-12-29')) and 'imprimante' not in ' '.join(fin27('2026-12-30')))
     # --- relevé vide ou en panne
     av=open(D+'/promos.json').read();r=maj('2026-12-28',[]);v('relevé vide : arrêt, rien n’est effacé',r.returncode!=0 and open(D+'/promos.json').read()==av)

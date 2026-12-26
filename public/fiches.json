@@ -1,6 +1,226 @@
 {
 "types": [
 {
+"oui": "^lot .*airfryer",
+"texte": "Plusieurs appareils de cuisine dans une boîte, dont un airfryer.",
+"astuce": "Vérifie que tu as la place pour tout ranger. Les stocks partent vite sur ce genre de lot."
+},
+{
+"oui": "^jeu ",
+"texte": "Jeu à jouer à plusieurs, pour une fête ou en famille.",
+"astuce": "Regarde l’âge conseillé et le nombre de joueurs sur la boîte."
+},
+{
+"oui": "^pates (farcies|fraiches)",
+"texte": "Pâtes fraîches garnies, prêtes en quelques minutes.",
+"astuce": "Cuis-les dans l’eau frémissante, pas bouillante, pour qu’elles ne s’ouvrent pas."
+},
+{
+"oui": "^the glace|^ice tea",
+"texte": "Boisson au thé, à boire bien fraîche.",
+"astuce": "Regarde le sucre sur l’étiquette : il existe des versions sans sucres."
+},
+{
+"oui": "^vin mousseux",
+"texte": "Vin pétillant, à servir à l’apéro. Contient de l’alcool.",
+"astuce": "Sers-le bien froid. À boire avec modération."
+},
+{
+"oui": "^vins?\\b(?! mousseux)",
+"texte": "Vin en bouteille, à garder au calme et à l’abri de la lumière. Contient de l’alcool.",
+"astuce": "Sers le blanc bien frais et ouvre le rouge un peu avant le repas. À boire avec modération."
+},
+{
+"oui": "^produits menagers",
+"texte": "Produits pour nettoyer la maison : sols, carrelage, cuisine.",
+"astuce": "Ne mélange jamais deux produits ménagers, surtout avec de la javel."
+},
+{
+"oui": "^etagere a fleurs",
+"texte": "Petite étagère pour poser les plantes et les pots.",
+"astuce": "Mets une soucoupe sous chaque pot pour protéger l’étagère de l’eau."
+},
+{
+"oui": "eau de parfum",
+"texte": "Eau de parfum : elle tient plus longtemps qu’une eau de toilette.",
+"astuce": "Deux petites touches suffisent, sur les poignets et le cou."
+},
+{
+"oui": "^pepsi|^coca|^fanta|^sprite|^7-?up",
+"texte": "Boisson gazeuse, à servir bien fraîche.",
+"astuce": "Elle se garde des mois fermée : bon produit à stocker pour une fête."
+},
+{
+"oui": "^(pull|pyjama|t-shirt|manteau|veste|pantalon|jeans|robe|chemise|chaussettes|boxers|legging|jogging|soutiens)",
+"texte": "Vêtement, en plusieurs tailles.",
+"astuce": "Garde le ticket : tu pourras échanger si la taille ne va pas."
+},
+{
+"oui": "^mini-pizzas",
+"texte": "Petites pizzas et snacks surgelés pour l’apéro ou un repas rapide.",
+"astuce": "Mets-les au four déjà chaud, elles seront plus croustillantes."
+},
+{
+"oui": "^snacks (coreens|aperitifs surgeles|surgeles)",
+"texte": "Snacks surgelés à réchauffer, pour l’apéro ou un repas rapide.",
+"astuce": "À l’airfryer, c’est plus croustillant et sans huile en plus."
+},
+{
+"oui": "^(snacks aperitifs|bouchees aperitives|tapas|petits plats pour l.?apero|mini-croquettes|plateau aperitif)",
+"texte": "Petites bouchées pour l’apéro.",
+"astuce": "Compte 6 à 8 bouchées par personne si un repas suit."
+},
+{
+"oui": "^produits pour l.?apero",
+"texte": "Olives, tartinades et petits plaisirs pour l’apéro.",
+"astuce": "Mélange les goûts : le prix vaut pour toute la gamme."
+},
+{
+"oui": "^bougies",
+"texte": "Bougies et parfums pour la maison.",
+"astuce": "Ne laisse jamais une bougie allumée sans surveillance."
+},
+{
+"oui": "^ampoules?",
+"texte": "Ampoules LED, qui consomment peu.",
+"astuce": "Vérifie le culot (E27 ou E14) avant d’acheter."
+},
+{
+"oui": "^capsules de cafe|^dosettes",
+"texte": "Café en portions pour ta machine.",
+"astuce": "Vérifie que c’est bien le bon système pour ta machine."
+},
+{
+"oui": "^soupes?",
+"texte": "Soupe prête ou à diluer, pour un repas rapide.",
+"astuce": "Ajoute des légumes frais ou des pâtes pour un vrai repas."
+},
+{
+"oui": "^(sapin|boules|arbre|decorations? de noel|eclairage de noel)",
+"texte": "Décoration de Noël.",
+"astuce": "Le meilleur moment pour acheter, c’est juste après les fêtes : range-la pour l’an prochain."
+},
+{
+"oui": "^plantes?",
+"texte": "Plante pour décorer la maison.",
+"astuce": "Regarde sur l’étiquette si elle est vraie ou artificielle, et si elle aime la lumière."
+},
+{
+"oui": "^(couette|oreiller|housse de couette|drap)",
+"texte": "Linge de lit pour bien dormir.",
+"astuce": "Mesure ton lit avant et lave-le une fois avant de l’utiliser."
+},
+{
+"oui": "^litchis?",
+"texte": "Petit fruit sucré à la chair blanche, à éplucher.",
+"astuce": "Au frigo, il reste bon plusieurs jours. Ne mange pas le noyau."
+},
+{
+"oui": "^bretzels?",
+"texte": "Petits biscuits salés et croquants.",
+"astuce": "Ferme bien le sachet : ils ramollissent vite."
+},
+{
+"oui": "^beurre",
+"texte": "Beurre et fromages pour cuisiner ou tartiner.",
+"astuce": "Le beurre se congèle très bien : profites-en pour stocker."
+},
+{
+"oui": "(^|tranche de )foie gras",
+"texte": "Foie gras, pour une entrée de fête.",
+"astuce": "Sors-le du frigo 15 minutes avant et coupe-le avec un couteau passé sous l’eau chaude."
+},
+{
+"oui": "^(aromat|bouillon)|cubes de bouillon",
+"texte": "Assaisonnement et bouillon pour donner du goût.",
+"astuce": "C’est salé : goûte avant d’ajouter du sel."
+},
+{
+"oui": "^(cocktails en canette|boissons alcoolisees)",
+"texte": "Boissons alcoolisées prêtes à boire, en canette.",
+"astuce": "À boire avec modération, et jamais avant de conduire."
+},
+{
+"oui": "^protections",
+"texte": "Protections discrètes pour les petites fuites.",
+"astuce": "Il y a plusieurs niveaux d’absorption : commence par le plus léger."
+},
+{
+"oui": "^soins? nivea",
+"texte": "Soins pour le corps et le visage, à choisir dans la gamme.",
+"astuce": "Compare le prix aux 100 ml : les formats sont très différents."
+},
+{
+"oui": "^saucisses?",
+"texte": "Saucisses à poêler, griller ou réchauffer.",
+"astuce": "Ne les pique pas : elles resteront plus juteuses."
+},
+{
+"oui": "^verres",
+"texte": "Verres pour la table ou l’apéro.",
+"astuce": "Vérifie s’ils vont au lave-vaisselle."
+},
+{
+"oui": "^herbes",
+"texte": "Herbes fraîches en pot : basilic, persil, menthe…",
+"astuce": "Arrose un peu par le bas et coupe les tiges souvent, elles repoussent."
+},
+{
+"oui": "^bouchees au chocolat|^mello",
+"texte": "Petites douceurs pour le café ou le goûter.",
+"astuce": "Range-les au frais, loin du chauffage."
+},
+{
+"oui": "^accessoires photo",
+"texte": "Accessoires rigolos pour les photos de fête.",
+"astuce": "Prépare un coin photo avec un fond uni : c’est plus réussi."
+},
+{
+"oui": "^gateau|^patisserie|^petits choux|^macarons",
+"texte": "Pâtisserie pour le dessert ou le café.",
+"astuce": "Garde-la au frais et mange-la dans les deux jours."
+},
+{
+"oui": "^legumes|^melange de legumes|^haricots|^brocoli|^chou|^chicons|^poireaux|^champignons|^epinards|^courgettes?|^tomates|^concombre|^poivrons?|^salade",
+"texte": "Légumes à cuisiner ou à manger crus.",
+"astuce": "Trop acheté ? La plupart se congèlent après une cuisson rapide à l’eau."
+},
+{
+"oui": "^(pommes?|poires|bananes|raisins|fraises|framboises|clementines|mandarines|kiwis?|ananas|melon|citrons)\\b(?! de terre)",
+"texte": "Fruits à manger nature, en jus ou en dessert.",
+"astuce": "Choisis-les fermes si tu ne les manges pas tout de suite."
+},
+{
+"oui": "^(cabillaud|dos de cabillaud|filet de cabillaud|thon|moules|poisson|batonnets de poisson)",
+"texte": "Poisson ou fruits de mer.",
+"astuce": "Garde-le au plus froid du frigo et cuis-le dans les deux jours, ou congèle-le."
+},
+{
+"oui": "^(jambon|salami|lard|lardons|charcuterie|pate\\b)",
+"texte": "Charcuterie pour les tartines ou la cuisine.",
+"astuce": "Une fois ouvert, mange-le dans les trois jours."
+},
+{
+"oui": "^(dentifrice|brosses? a dents(?! elec)|fil dentaire)",
+"texte": "Pour bien se laver les dents matin et soir.",
+"astuce": "Change de brosse tous les trois mois."
+},
+{
+"oui": "^papier|^essuie-tout ou papier",
+"texte": "Papier pour la maison : cuisine ou toilettes.",
+"astuce": "Compare le prix au rouleau, et regarde le nombre de feuilles."
+},
+{
+"oui": "^(sacs poubelle|papier alu|papier cuisson)",
+"texte": "Petit matériel de cuisine et de ménage.",
+"astuce": "Ça ne périme pas : tu peux stocker."
+},
+{
+"oui": "^(poele|casserole|set de casseroles)",
+"texte": "Pour cuisiner tous les jours.",
+"astuce": "Vérifie qu’elle va sur ta plaque, surtout si elle est à induction."
+},
+{
 "oui": "^capsules de lessive",
 "texte": "Capsules prêtes à l’emploi pour laver le linge, une dose par machine.",
 "astuce": "Mets la capsule dans le tambour avant le linge. Garde-les hors de portée des enfants."

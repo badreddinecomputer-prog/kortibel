@@ -1,0 +1,43 @@
+# Chaque matin : lit les promos, garde les vraies, vérifie, met le site à jour. Gratuit, sans IA.
+name: Mise à jour du matin
+on:
+  schedule:
+    - cron: '43 3 * * *'   # vers 4 h 43 l'hiver et 5 h 43 l'été en Belgique
+    - cron: '17 9 * * *'   # deuxième passage, si le premier a échoué ou si un folder est arrivé plus tard
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: matin
+jobs:
+  promos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      change: ${{ steps.envoi.outputs.change }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lire les promos (trois essais)
+        run: node collecte/jour.js || (sleep 60 && node collecte/jour.js) || (sleep 240 && node collecte/jour.js)
+      - name: Vérifier avant de mettre en ligne
+        run: node --test tests/donnees.test.js
+      - name: Enregistrer
+        id: envoi
+        run: |
+          git config user.name "Kortibel" && git config user.email "actions@users.noreply.github.com"
+          git add public/promos.json
+          if git diff --cached --quiet; then echo "change=non" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Promos du $(TZ=Europe/Brussels date +%d/%m/%Y)"
+          git pull --rebase origin main && git push
+          echo "change=oui" >> "$GITHUB_OUTPUT"
+  site:
+    needs: promos
+    if: needs.promos.outputs.change == 'oui'
+    uses: ./.github/workflows/site.yml

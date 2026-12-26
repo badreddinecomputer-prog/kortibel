@@ -1,7 +1,7 @@
 /** Règles métier : vraie remise, contrôle, tri. `prix` = ce qu'on paie en tout pour le lot. */
 import { readFileSync } from 'node:fs';
 const CAT = JSON.parse(readFileSync(new URL('../public/img/catalogue.json', import.meta.url)));
-export const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+export const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘`]/g, "'");
 export const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** Remise réelle (0 à 1) lue dans la mécanique, ou null si elle n'en dit rien. */
