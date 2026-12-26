@@ -53,6 +53,8 @@ export function pages(P, base, jour, connus = CONNUS) {
     }
   }
   F['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${esc(u)}</loc><lastmod>${jour}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+  F['404.html'] = `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page introuvable | Kortibel</title><meta name="robots" content="noindex"><style>${CSS.replace('../polices/', new URL(base).pathname + 'polices/')}</style></head><body><header><div class="w"><a class="logo" href="${base}">Kortibel</a></div></header><main class="w"><h1>Cette page n’existe plus</h1><p>Les promos changent chaque jour. Les nouvelles sont sur l’accueil.</p><p lang="nl">Deze pagina bestaat niet meer. De nieuwe promo’s staan op de startpagina.</p><p><a class="b" href="${base}">Voir les promos du jour</a></p></main></body></html>`;
   F['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`;
   return F;
 }
@@ -63,5 +65,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const lg of ['fr', 'nl']) { await rm(D + lg, { recursive: true, force: true }); await mkdir(D + lg, { recursive: true }); }
   for (const [f, x] of Object.entries(F)) await writeFile(D + f, x);
   await writeFile(D + 'index.html', html.replace('<!--pwa-->', PWA).replace('<!--pages-->', '<a href="fr/">Promos par magasin</a><a href="nl/" lang="nl">Promo’s per winkel</a>'));
-  console.log(`${Object.keys(F).length - 2} pages, adresse ${base}`);
+  console.log(`${Object.keys(F).length - 3} pages, adresse ${base}`);
 }

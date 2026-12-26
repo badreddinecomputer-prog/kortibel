@@ -2,6 +2,9 @@ import json,os,shutil,subprocess,sys,threading,http.server,functools,tempfile,re
 from datetime import date,timedelta
 from playwright.sync_api import sync_playwright
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public');W=tempfile.mkdtemp();D=W+'/site';shutil.copytree(SRC,D)
+PAGE=open(D+'/index.html').read()
+def lancement(oui): open(D+'/index.html','w').write(PAGE if oui else PAGE.replace('data-lancement="1"','data-lancement=""'))
+lancement(False)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
     def end_headers(s): s.send_header('ETag',str(os.stat(D+'/promos.json').st_mtime_ns));super().end_headers()
@@ -197,10 +200,23 @@ with sync_playwright() as p:
     code('5400141000009' if False else '5410041001204');inc='inconnu' in g.inner_text('#c-i');g.fill('#c-n','Mon biscuit');g.click("[data-of='0']");g.fill('#c-p','2');g.click('#f-verif>.btn');g.click('[data-pan]');code('5410041001204');v('code inconnu : appris une fois, reconnu ensuite',inc and g.input_value('#c-n')=='Mon biscuit',g.input_value('#c-n'))
     # --- point du jour
     g.evaluate("location.hash='promos'");g.wait_for_timeout(150);x=g.inner_text('#point');fj=[y['id'] for y in B26 if y['debut']<='2026-12-26' and y['fin']<='2026-12-27' and not y.get('sansfin')];v('point du jour : ce qui finit',f'{len(fj)} finissent' in x and 'café' in x,x);g.click("[data-fil='f']");g.wait_for_timeout(100);v('point du jour : ouvre la bonne liste',sorted(ids(g))==sorted(fj));g.click("#types [data-t2='']")
+    # --- lancement gratuit, accueil, données
+    lancement(True);g.evaluate("localStorage.clear()");jour('2026-12-26');v('lancement : tout est ouvert sans rien activer',len(ids(g))==len(B26) and g.locator('#verrou .appel').count()==0)
+    v('accueil des nouveaux : visible une fois',g.locator('.bienv').count()==1);g.click("[data-bi='f']");g.wait_for_timeout(200);v('accueil : ouvre les réglages de la famille',g.evaluate("location.hash==='#semaine'&&document.querySelector('#regl').open") and g.locator('#sem [data-semliste]').count()==1)
+    g.click("[data-sem='p'][data-v='4']");g.evaluate("location.hash='promos'");g.wait_for_timeout(120);v('accueil : disparaît après un réglage',g.locator('.bienv').count()==0)
+    g.evaluate("location.hash='tarif'");g.wait_for_timeout(120);x=g.inner_text('#v-tarif');v('page Premium pendant le lancement : claire, sans fausse démo','gratuit pendant le lancement' in x and 'Démonstration' not in x and 'essai' not in x.lower(),x[:300])
+    jour('2027-02-20');g.evaluate("location.hash='aumagasin'");g.wait_for_timeout(150);v('deux mois plus tard : personne n’est bloqué',g.locator('#f-verif').is_visible() and g.locator('.appel:visible').count()==0)
+    jour('2026-12-30');v('promos trop vieilles : on prévient',g.locator('#vieux').is_visible());jour('2026-12-27');v('promos fraîches : pas d’avertissement',not g.locator('#vieux').is_visible())
+    g.evaluate("location.hash='vie'");g.wait_for_timeout(120)
+    with g.expect_download() as dl: g.click('#d-exp')
+    dl.value.save_as(W+'/sauve.json');g.click('#d-eff');v('tout effacer : demande une confirmation',g.evaluate("!!localStorage['ristou-1']") and 'Oui' in g.inner_text('#d-eff'));g.click('#d-eff');v('tout effacer : vraiment vide',g.evaluate("!localStorage['ristou-1']") and 'effacé' in g.inner_text('#d-msg'))
+    g.set_input_files('#d-fic',W+'/sauve.json');g.wait_for_timeout(200);v('fichier remis : réglages retrouvés',g.evaluate("JSON.parse(localStorage['ristou-1']).sem.p")==4,g.inner_text('#d-msg'))
+    open(W+'/faux.json','w').write('{"a":1}');g.set_input_files('#d-fic',W+'/faux.json');g.wait_for_timeout(200);v('mauvais fichier : refusé sans dégât','ne vient pas' in g.inner_text('#d-msg') and g.evaluate("JSON.parse(localStorage['ristou-1']).sem.p")==4)
+    jour('2026-12-26')
     # --- largeurs, modes
     for w in(320,390,768,1360):
         g.set_viewport_size({"width":w,"height":850});de=[]
-        for h in('promos','aumagasin','semaine','panier','alertes','liste','tarif','acces'):
+        for h in('promos','aumagasin','semaine','panier','alertes','liste','tarif','acces','vie'):
             g.evaluate(f"location.hash='{h}'");g.wait_for_timeout(100);o=g.evaluate("document.documentElement.scrollWidth-innerWidth");o>0 and de.append((h,o))
         v(f'largeur {w} : rien ne dépasse',not de,de)
     v('aucune erreur technique',not [e for e in er if 'promos.json' not in e],er)
