@@ -1,6 +1,381 @@
 {
 "types": [
 {
+"oui": "^capsules de lessive",
+"texte": "Capsules prêtes à l’emploi pour laver le linge, une dose par machine.",
+"astuce": "Mets la capsule dans le tambour avant le linge. Garde-les hors de portée des enfants."
+},
+{
+"oui": "^perles parfumees",
+"texte": "Petites perles à ajouter dans la machine pour parfumer le linge.",
+"astuce": "Elles ne lavent pas : il faut aussi de la lessive. Une petite dose suffit."
+},
+{
+"oui": "^blocs? wc",
+"texte": "Blocs à accrocher dans la cuvette : ils nettoient et parfument à chaque chasse.",
+"astuce": "Porte des gants ou lave-toi les mains après l’avoir touché."
+},
+{
+"oui": "^mouchoirs",
+"texte": "Mouchoirs en papier, en petits paquets.",
+"astuce": "Ça ne périme pas : bon produit à stocker pour l’hiver."
+},
+{
+"oui": "^brossettes interdentaires",
+"texte": "Mini-brosses pour nettoyer entre les dents.",
+"astuce": "Choisis la bonne taille : elle doit passer sans forcer."
+},
+{
+"oui": "^brossettes",
+"texte": "Têtes de rechange pour brosse à dents électrique.",
+"astuce": "Vérifie ton modèle avant : les brossettes iO ne vont que sur les brosses iO."
+},
+{
+"oui": "^deodorant et",
+"texte": "Soins de douche et déodorants, à choisir dans la gamme.",
+"astuce": "Le prix change selon les produits que tu combines : regarde l’exemple."
+},
+{
+"oui": "^brume",
+"texte": "Parfum léger à vaporiser sur le corps.",
+"astuce": "Il tient moins longtemps qu’un parfum : remets-en pendant la journée."
+},
+{
+"oui": "^creme pour le corps",
+"texte": "Crème pour hydrater la peau du corps et des mains.",
+"astuce": "Mets-la juste après la douche, sur une peau encore un peu humide."
+},
+{
+"oui": "^baume a levres",
+"texte": "Soin pour les lèvres sèches ou gercées.",
+"astuce": "En hiver, garde-en un dans ta poche et applique-le avant de sortir."
+},
+{
+"oui": "^soin des cheveux",
+"texte": "Produits pour nourrir et coiffer, surtout les cheveux bouclés ou secs.",
+"astuce": "Applique sur cheveux humides, sur les longueurs, pas à la racine."
+},
+{
+"oui": "^laque",
+"texte": "Laques, gels et sprays pour tenir la coiffure.",
+"astuce": "Vaporise à 30 cm des cheveux, loin d’une flamme."
+},
+{
+"oui": "^coloration",
+"texte": "Kit pour colorer ses cheveux à la maison.",
+"astuce": "Fais un test d’allergie 48 heures avant et suis le temps de pose écrit sur la boîte."
+},
+{
+"oui": "^mascara|^maquillage",
+"texte": "Maquillage pour les yeux, le teint ou les lèvres.",
+"astuce": "Un mascara ouvert se garde environ 6 mois. Ne le prête pas."
+},
+{
+"oui": "^(creme visage|soins? du visage)",
+"texte": "Crème ou sérum pour hydrater le visage chaque jour.",
+"astuce": "Teste un nouveau soin sur une petite zone d’abord. Le matin, ajoute une protection solaire."
+},
+{
+"oui": "^masques? pour le visage",
+"texte": "Masques à poser quelques minutes sur le visage.",
+"astuce": "Laisse poser le temps écrit sur le paquet, pas plus."
+},
+{
+"oui": "^eau micellaire",
+"texte": "Eau douce pour nettoyer le visage et enlever le maquillage.",
+"astuce": "Mets-en sur un coton et laisse poser quelques secondes sur les yeux avant d’essuyer."
+},
+{
+"oui": "^serviettes",
+"texte": "Protections pour les règles : serviettes et tampons.",
+"astuce": "Change de tampon au plus tard toutes les 8 heures."
+},
+{
+"oui": "^(gelules|complements)",
+"texte": "Compléments alimentaires : vitamines, minéraux ou plantes.",
+"astuce": "Ils ne remplacent pas un repas varié. Grossesse, maladie ou médicaments ? Demande d’abord à ton pharmacien."
+},
+{
+"oui": "^pastilles pour la gorge",
+"texte": "Pastilles à sucer quand la gorge pique.",
+"astuce": "Si ça dure plus de quelques jours ou s’il y a de la fièvre, parles-en à ton pharmacien ou ton médecin."
+},
+{
+"oui": "^bouchons d.?oreilles",
+"texte": "Bouchons pour dormir, nager ou protéger ses oreilles du bruit.",
+"astuce": "Nettoie-les ou change-les souvent. Choisis le modèle selon l’usage."
+},
+{
+"oui": "^lentilles",
+"texte": "Lentilles de contact et produits d’entretien.",
+"astuce": "Prends exactement la correction donnée par ton opticien, et lave-toi les mains avant."
+},
+{
+"oui": "^petits pots",
+"texte": "Petits repas prêts pour bébé.",
+"astuce": "Regarde l’âge sur le pot. Une fois ouvert, garde-le au frigo et utilise-le vite."
+},
+{
+"oui": "^tetines",
+"texte": "Tétines de rechange pour biberon.",
+"astuce": "Choisis le débit selon l’âge et change-les dès qu’elles sont abîmées."
+},
+{
+"oui": "^jouets",
+"texte": "Presque tous les jouets du magasin, à mélanger comme tu veux.",
+"astuce": "Le moins cher des deux est à moitié prix : prends-en deux au même prix pour gagner le plus."
+},
+{
+"oui": "^appareil photo",
+"texte": "Appareil qui imprime la photo tout de suite.",
+"astuce": "Pense au prix des films : c’est là que ça coûte."
+},
+{
+"oui": "^imprimante photo",
+"texte": "Petite imprimante pour sortir les photos du téléphone.",
+"astuce": "Vérifie le type de film et son prix avant d’acheter."
+},
+{
+"oui": "^chocolat milka",
+"texte": "Grande tablette de chocolat au lait avec différents goûts.",
+"astuce": "Au sec et au frais, elle se garde des mois."
+},
+{
+"oui": "^biscuits sales",
+"texte": "Biscuits salés pour l’apéro ou la soupe.",
+"astuce": "Mets-les dans une boîte fermée après ouverture."
+},
+{
+"oui": "^gaufrettes",
+"texte": "Gaufrettes fourrées en petites portions.",
+"astuce": "Pratiques pour la boîte à tartines."
+},
+{
+"oui": "^bonbons",
+"texte": "Bonbons à partager.",
+"astuce": "Pas pour les très petits enfants : risque de s’étouffer."
+},
+{
+"oui": "^celebrations",
+"texte": "Mélange de mini-chocolats, dans une boîte en forme de bouteille.",
+"astuce": "Une idée de petit cadeau pour le Nouvel An."
+},
+{
+"oui": "^primer|^peinture",
+"texte": "Peinture pour les murs et la maison.",
+"astuce": "Compte environ 1 L pour 10 m² par couche, et prévois souvent deux couches."
+},
+{
+"oui": "^(radiateur|convecteur|chauffage soufflant|chauffage ceramique)",
+"texte": "Chauffage électrique d’appoint pour une petite pièce.",
+"astuce": "Laisse 1 mètre libre autour, ne le couvre jamais et éteins-le la nuit. L’électricité coûte cher : c’est pour dépanner."
+},
+{
+"oui": "^chauffage de terrasse",
+"texte": "Chauffage électrique pour rester dehors quand il fait frais.",
+"astuce": "Utilise-le seulement comme écrit dans la notice, loin des tissus et de la pluie si ce n’est pas prévu."
+},
+{
+"oui": "^poele a pellets",
+"texte": "Poêle qui chauffe la pièce avec des granulés de bois.",
+"astuce": "Il faut un conduit et une pose par un professionnel. Demande le prix total avant de signer."
+},
+{
+"oui": "^buches",
+"texte": "Bûches de bois compressé pour poêle ou feu ouvert.",
+"astuce": "Garde-les au sec et ajoute-les une par une : elles chauffent fort."
+},
+{
+"oui": "^aspirateur a cendres",
+"texte": "Aspirateur pour vider les cendres d’un poêle ou d’une cheminée.",
+"astuce": "Attends que les cendres soient tout à fait froides : au moins 24 heures."
+},
+{
+"oui": "^aspirateur a main",
+"texte": "Petit aspirateur pour les miettes, la voiture ou le canapé.",
+"astuce": "Laisse-le sur sa base pour qu’il soit toujours chargé."
+},
+{
+"oui": "^projecteur",
+"texte": "Lampe forte pour travailler ou éclairer dehors.",
+"astuce": "Regarde l’indice IP si tu veux la laisser à l’extérieur."
+},
+{
+"oui": "^(suspension|plafonnier)",
+"texte": "Lampe à fixer au plafond.",
+"astuce": "Coupe le courant au tableau avant de l’installer."
+},
+{
+"oui": "^set de nettoyage",
+"texte": "Balai et seau pour laver le sol sans se mouiller les mains.",
+"astuce": "Lave la housse en machine, sans adoucissant."
+},
+{
+"oui": "^etagere",
+"texte": "Étagère solide pour le garage ou la cave.",
+"astuce": "Mets le plus lourd en bas et fixe-la au mur."
+},
+{
+"oui": "^sechoir",
+"texte": "Séchoir pour faire sécher le linge sans machine.",
+"astuce": "Dans une pièce aérée, ça évite l’humidité."
+},
+{
+"oui": "^set de forets",
+"texte": "Lot de forets et d’embouts pour perceuse.",
+"astuce": "Un foret pour chaque matière : bois, métal ou pierre."
+},
+{
+"oui": "^chariot",
+"texte": "Chariot pour transporter terre, bois ou pots dans le jardin.",
+"astuce": "Ne dépasse pas le poids maximum écrit."
+},
+{
+"oui": "^boite (aux lettres|a colis)",
+"texte": "Boîte pour recevoir le courrier ou les colis quand tu n’es pas là.",
+"astuce": "Mesure tes colis habituels et vérifie comment elle se ferme."
+},
+{
+"oui": "^(paroi|cabine) de douche",
+"texte": "Paroi ou cabine pour installer une douche.",
+"astuce": "Mesure trois fois avant d’acheter, et regarde de quel côté elle s’ouvre."
+},
+{
+"oui": "^lave-vitre",
+"texte": "Appareil qui aspire l’eau sale sur les vitres : pas de traces.",
+"astuce": "Lave d’abord la vitre, puis passe l’appareil de haut en bas."
+},
+{
+"oui": "^panneaux",
+"texte": "Panneaux décoratifs en lattes pour habiller un mur.",
+"astuce": "Calcule la surface du mur et ajoute 10 % pour les coupes."
+},
+{
+"oui": "^sol ",
+"texte": "Revêtement de sol à poser soi-même, aspect bois.",
+"astuce": "Compte 10 % en plus pour les coupes, et laisse le paquet 48 heures dans la pièce avant."
+},
+{
+"oui": "^coffre-fort",
+"texte": "Petit coffre pour les papiers et objets de valeur.",
+"astuce": "Fixe-le au mur ou au sol et garde la clé de secours ailleurs."
+},
+{
+"oui": "^bati-support",
+"texte": "Structure pour un WC suspendu.",
+"astuce": "Vérifie que ton mur convient, ou demande à un plombier."
+},
+{
+"oui": "^perceuse",
+"texte": "Perceuse-visseuse sans fil pour la maison.",
+"astuce": "Regarde si la batterie et le chargeur sont compris. Percussion : utile pour la brique et le béton."
+},
+{
+"oui": "^nettoyeur haute pression",
+"texte": "Appareil pour nettoyer terrasse, façade ou voiture avec de l’eau sous pression.",
+"astuce": "Commence loin de la surface pour ne pas l’abîmer. Jamais vers une personne ou un animal."
+},
+{
+"oui": "^nettoyeur de tapis",
+"texte": "Appareil qui lave et aspire les tapis et les fauteuils.",
+"astuce": "Teste d’abord dans un coin caché."
+},
+{
+"oui": "^coffre de jardin|^abri de jardin",
+"texte": "Rangement d’extérieur pour outils, vélos ou coussins.",
+"astuce": "Pose-le sur un sol plat. Pour un abri, demande à ta commune s’il faut un permis."
+},
+{
+"oui": "^brise-vue",
+"texte": "Panneau pour être tranquille dans le jardin.",
+"astuce": "Fixe-le bien : le vent pousse fort dessus."
+},
+{
+"oui": "^grille-pain",
+"texte": "Grille-pain pour le petit-déjeuner.",
+"astuce": "Débranche-le et vide les miettes chaque semaine."
+},
+{
+"oui": "^coiffeur|multistyler",
+"texte": "Appareil pour sécher, lisser ou boucler les cheveux.",
+"astuce": "Protège tes cheveux avec un spray contre la chaleur."
+},
+{
+"oui": "^friteuse",
+"texte": "Friteuse à huile pour des frites comme à la friterie.",
+"astuce": "Ne la laisse jamais sans surveillance. Si l’huile prend feu : jamais d’eau, couvre et débranche."
+},
+{
+"oui": "^escabeau",
+"texte": "Petite échelle stable pour la maison.",
+"astuce": "Ouvre-le à fond et ne monte pas sur la dernière marche."
+},
+{
+"oui": "^orchidee",
+"texte": "Plante fleurie qui tient longtemps à l’intérieur.",
+"astuce": "Un bain d’eau par semaine, puis laisse bien égoutter. Pas de soleil direct."
+},
+{
+"oui": "^collants",
+"texte": "Collants chauds pour l’hiver.",
+"astuce": "Lave-les à l’envers, à basse température."
+},
+{
+"oui": "^parfum d.?interieur",
+"texte": "Bâtonnets qui parfument une pièce sans flamme.",
+"astuce": "Retourne les bâtonnets une fois par semaine. Garde-le loin des enfants et des animaux."
+},
+{
+"oui": "^perforateur",
+"texte": "Perforateur pour percer la brique et le béton.",
+"astuce": "Mets des lunettes et un casque : ça fait du bruit et de la poussière."
+},
+{
+"oui": "^preservatifs",
+"texte": "Préservatifs et gels lubrifiants.",
+"astuce": "Regarde la date sur la boîte et garde-les loin de la chaleur."
+},
+{
+"oui": "^detecteurs? de fumee",
+"texte": "Alarme qui sonne quand il y a de la fumée.",
+"astuce": "En mettre un par étage, et tester le bouton une fois par mois."
+},
+{
+"oui": "^set d.?outils",
+"texte": "Coffret avec les outils de base pour la maison.",
+"astuce": "Regarde la liste des pièces : le nombre compte aussi les petits embouts."
+},
+{
+"oui": "^bouilloire",
+"texte": "Bouilloire électrique pour le thé, le café ou les pâtes.",
+"astuce": "Un peu de vinaigre et d’eau chaude enlève le calcaire."
+},
+{
+"oui": "^tournevis",
+"texte": "Petit tournevis électrique pour lunettes, téléphones ou jouets.",
+"astuce": "Va doucement : les petites vis s’abîment vite."
+},
+{
+"oui": "^coussin chauffant",
+"texte": "Coussin qui chauffe, sans fil.",
+"astuce": "Ne t’endors pas dessus et ne le donne pas à un bébé."
+},
+{
+"oui": "^table",
+"texte": "Table haute pliante, pratique pour une fête.",
+"astuce": "Repliée, elle se range derrière une porte."
+},
+{
+"oui": "^piles",
+"texte": "Piles pour télécommande, jouets et lampes.",
+"astuce": "Ramène les vieilles piles dans un point Bebat, au magasin."
+},
+{
+"oui": "^(boxspring|matelas)",
+"texte": "Literie pour mieux dormir.",
+"astuce": "Essaie au moins 10 minutes en magasin et demande si tu peux échanger après quelques nuits."
+},
+{
 "oui": "^croquettes.*\\b(chien|chiot)",
 "texte": "Nourriture sèche complète pour chien. Le sac se garde longtemps une fois bien refermé.",
 "astuce": "Vérifie la taille et l’âge du chien sur le sac. Change de marque petit à petit, sur une semaine, et laisse toujours de l’eau fraîche."

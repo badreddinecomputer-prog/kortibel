@@ -45,7 +45,7 @@ with sync_playwright() as p:
     for m in sorted({x['magasin'] for x in B26}):
         g.select_option('#mag',m);g.wait_for_timeout(20)
         if sorted(ids(g))!=sorted(x['id'] for x in B26 if x['magasin']==m): bad.append(m)
-    v('filtre magasin : 25 sur 25',not bad and len({x['magasin'] for x in B26})==25,bad);g.select_option('#mag','')
+    v('filtre magasin : tous les magasins',not bad and len({x['magasin'] for x in B26})==29,bad);g.select_option('#mag','')
     bad=[]
     for r in sorted({x['rayon'] for x in B26}):
         g.locator(f'#rue [data-r="{r}"]').click();g.wait_for_timeout(20)
