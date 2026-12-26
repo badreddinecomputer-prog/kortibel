@@ -3,6 +3,20 @@
 Les promos des magasins belges, triées par vraie remise, avec date de fin. Essai de 14 jours sans carte, puis 2,99 € par mois.
 kortibel.be et kortibel.com n’étaient pas enregistrés le 26/12/2026. Vérifie encore la marque (BOIP et EUIPO) avant de lancer.
 
+## Mise à jour automatique, chaque matin, gratuite
+
+Le fichier `.github/workflows/matin.yml` travaille tout seul sur GitHub, sans IA et sans abonnement :
+
+1. il lit une page qui regroupe les folders belges (`collecte/mine.js`) ;
+2. il garde seulement les vraies promos : un produit offert (1+1, 1+2, 2+3, 2+1, 3+1) ou au moins -50 % ;
+3. il met les noms en français (`collecte/francais.js` et `collecte/memoire.json`), choisit la photo et la description ;
+4. il contrôle tout (`tests/donnees.test.js`). S'il y a un doute, l'ancienne liste reste en ligne et GitHub t'envoie un e-mail ;
+5. il met le site en ligne.
+
+Pour le lancer à la main : onglet Actions, « Mise à jour du matin », « Run workflow ».
+
+**Avant de vendre des abonnements** : la source est ThepromoMine (info@thepromomine.be). Son site autorise les robots, mais demande un accord écrit pour un usage commercial, ou passe aux flux officiels des magasins (Awin).
+
 ## Essayer sur ton ordinateur
 
 Il faut Node.js 22.13 ou plus récent. Rien d'autre à installer.
