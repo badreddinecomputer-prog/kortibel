@@ -12,5 +12,5 @@ jobs:
       - run: LIENS=1 node outils/sonde.mjs $(cat outils/adresses.txt)
       - run: node outils/structure.mjs
       - run: |
-          pip -q install ctranslate2 sentencepiece
-          python outils/trad.py
+          npm i --no-save --silent @huggingface/transformers
+          node outils/trad.mjs
